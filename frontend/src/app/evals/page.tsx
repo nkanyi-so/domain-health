@@ -140,15 +140,15 @@ export default function Page(): ReactElement {
         <tbody>
           {ORDER.map((name, index) => (
             <tr key={name} className={index > 0 ? "border-t border-line" : undefined}>
-              <th scope="row" className="py-4 pr-4 font-normal">
+              <th scope="row" className="py-4.5 pr-4 font-normal">
                 <span className="t-name block">{PLAIN[name]}</span>
                 <span className="t-small mt-1 block text-ink-2">{plainNote(name, summary)}</span>
               </th>
-              <td className="t-figure py-4 text-right">
+              <td className="t-figure py-4.5 text-right">
                 {plainScore(summary.rules_only[name], name)}
               </td>
               <td
-                className={`t-figure py-4 pl-4 text-right ${summary.measures[name].met ? "" : "text-error"}`}
+                className={`t-figure py-4.5 pl-4 text-right ${summary.measures[name].met ? "" : "text-error"}`}
               >
                 {plainScore(summary.measures[name].value, name)}
               </td>

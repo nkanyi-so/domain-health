@@ -292,6 +292,14 @@ input {
   letter-spacing: -0.02em;
 }
 
+/* A reading on the Reputation tab, larger than a score in a table. */
+@utility t-reading {
+  font-size: 1.1875rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
 /* What the model wrote. It is told apart by its dashed line and its tag, not by a typeface. */
 @utility t-model-title {
   font-size: 0.9375rem;
@@ -332,6 +340,20 @@ input {
   }
   .link:hover {
     text-decoration-thickness: 2px;
+  }
+  /* A link inside a sentence keeps its line of text. Its hit area is 44 high all the same: the
+     extra is drawn around it and takes no room. A link that stands alone uses `.tap`. */
+  .link:not(.tap) {
+    position: relative;
+  }
+  .link:not(.tap)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2.75rem;
+    transform: translateY(-50%);
   }
 
   /* Buttons are 44 high at every width. */
@@ -730,6 +752,7 @@ input {
     line-height: 1.5;
     letter-spacing: 0;
     text-align: left;
+    white-space: normal;
     visibility: hidden;
     opacity: 0;
     transform: translateY(-4px);
@@ -978,6 +1001,7 @@ input {
   @media (width < 48rem) {
     .banner-action {
       grid-template-columns: 1.25rem minmax(0, 1fr);
+      align-items: start;
     }
     .banner-action > .btn {
       grid-column: 2;
