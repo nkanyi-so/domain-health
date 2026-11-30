@@ -15,6 +15,9 @@ const BASE = process.env.SCREENS_BASE_URL ?? "http://localhost:3000";
 const PASSPHRASE = process.env.ADMIN_PASSPHRASE ?? "dev-only-passphrase";
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../screenshots");
 
+// A client's page: the two section headings, their tags and the link between them.
+const SPLIT = ["Needs action", "Rule", "Suggestions", "AI suggestion", "Why the split"];
+// The report keeps its own marking of the model's part.
 const ADVISORY = ["Advisory risks", "Advisory, unproven.", "See the eval result"];
 
 /**
@@ -26,57 +29,66 @@ const STATES = [
     n: 1,
     slug: "loading",
     title: "Clients",
-    path: "/?demo=loading",
-    must: ["Loading today's snapshots"],
+    path: "/clients?demo=loading",
+    must: ["Fetching today's results."],
   },
   {
     n: 2,
     slug: "healthy",
     title: "Harbourlight Books",
     path: "/clients/harbourlight-books?demo=healthy",
-    must: ["Healthy today", "Nothing to fix today. Every rule passed.", ...ADVISORY],
+    must: ["Everything checks out.", "Nothing to fix today. Every rule passed.", ...SPLIT],
   },
   {
     n: 3,
     slug: "fixes-only",
     title: "Fernhollow Garden Supply",
     path: "/clients/fernhollow-garden?demo=fixes-only",
-    must: ["Fernhollow Garden Supply", "No advisory risks today.", ...ADVISORY],
+    must: ["Fernhollow Garden Supply", "No suggestions today.", ...SPLIT],
   },
   {
     n: 4,
     slug: "risks-only",
     title: "Oakhaven Outfitters",
     path: "/clients/oakhaven-outfitters?demo=risks-only",
-    must: ["Nothing to fix today. Every rule passed.", "Mark handled", ...ADVISORY],
+    must: [
+      "Nothing to fix today. Every rule passed.",
+      "Nothing to fix. Two suggestions to look at.",
+      ...SPLIT,
+    ],
   },
   {
     n: 5,
     slug: "both",
     title: "Northwind Cycles",
     path: "/clients/northwind-cycles?demo=both",
-    must: ["From DNS", "Mark handled", ...ADVISORY],
+    must: [
+      "From DNS",
+      "One thing to fix and one to confirm.",
+      "Add this to the domain's DNS",
+      ...SPLIT,
+    ],
   },
   {
     n: 6,
     slug: "handled-one",
     title: "Oakhaven Outfitters",
     path: "/clients/oakhaven-outfitters?demo=handled-one",
-    must: ["1 handled. The next risk moved into the list.", "Reopen", ...ADVISORY],
+    must: ["1 handled. The next risk moved into the list.", "Reopen", ...SPLIT],
   },
   {
     n: 7,
     slug: "all-handled",
     title: "Oakhaven Outfitters",
     path: "/clients/oakhaven-outfitters?demo=all-handled",
-    must: ["Every advisory risk is handled.", "Reopen", ...ADVISORY],
+    must: ["Every suggestion is handled.", "Reopen", ...SPLIT],
   },
   {
     n: 8,
     slug: "risks-unavailable",
     title: "Northwind Cycles",
     path: "/clients/northwind-cycles?demo=risks-unavailable",
-    must: ["Risks unavailable today", "Dropped: it did not pass its checks", ...ADVISORY],
+    must: ["Suggestions unavailable today", "Dropped: it did not pass its checks", ...SPLIT],
   },
   {
     n: 9,
@@ -89,43 +101,47 @@ const STATES = [
     n: 10,
     slug: "check-running",
     title: "Check a domain",
-    path: "/check?domain=example.com&demo=running",
+    path: "/?domain=example.com&demo=running",
     must: ["Checking", "Looking up DNS records for example.com."],
   },
   {
     n: 11,
     slug: "check-result",
     title: "Check a domain",
-    path: "/check?domain=example.com&demo=result",
-    must: ["Live DNS", "None for a typed domain.", "Advisory risks"],
+    path: "/?domain=example.com&demo=result",
+    must: ["Live DNS", "Nothing is broken. One thing to confirm.", "See a full client"],
   },
   {
     n: 12,
     slug: "check-refused",
     title: "Check a domain",
-    path: "/check?domain=192.0.2.1&demo=refused",
-    must: ["That is not a domain this can check", "No lookup was made."],
+    path: "/?domain=192.0.2.1&demo=refused",
+    must: ["That is not a domain this can check.", "No lookup was made."],
   },
   {
     n: 13,
     slug: "rate-limited",
     title: "Check a domain",
-    path: "/check?domain=example.com&demo=rate-limited",
-    must: ["Five checks in ten minutes is the limit"],
+    path: "/?domain=example.com&demo=rate-limited",
+    must: ["That is five checks in ten minutes."],
   },
   {
     n: 14,
     slug: "cap-reached",
     title: "Check a domain",
-    path: "/check?domain=example.com&demo=cap-reached",
-    must: ["Today's 200 checks are used up"],
+    path: "/?domain=example.com&demo=cap-reached",
+    must: ["Today's 200 checks are used up."],
   },
   {
     n: 15,
     slug: "fallback",
     title: "Clients",
-    path: "/?demo=fallback",
-    must: ["Showing saved data", "Switched off while the live service cannot be reached."],
+    path: "/clients?demo=fallback",
+    must: [
+      "You are looking at a saved copy.",
+      "Marking handled and the live check are switched off until it is back.",
+      "Try again",
+    ],
   },
   {
     n: 16,
@@ -137,7 +153,7 @@ const STATES = [
       "Signed in as admin.",
       "Sign out",
       "These ticks are on the shared list. Visitors do not see it: each has a list of their own.",
-      ...ADVISORY,
+      ...SPLIT,
     ],
   },
   {
@@ -150,15 +166,43 @@ const STATES = [
 ];
 
 /**
- * The three screens that are not one of the 17 states. No screenshot is kept for them (the count
+ * The screens that are not one of the 17 states. No screenshot is kept for them (the count
  * stays 68), but the same three checks are made on them, in both themes and at both widths.
  */
 const ALSO_CHECKED = [
   {
+    slug: "check",
+    title: "Check a domain",
+    path: "/",
+    must: [
+      "Can inboxes trust your email?",
+      "See a sample result",
+      "Live DNS lookups, nothing else.",
+    ],
+  },
+  {
+    slug: "client-records",
+    title: "Northwind Cycles",
+    path: "/clients/northwind-cycles?demo=both&tab=records",
+    must: ["Permitted senders", "Signature", "Spoofing policy", "No policy published."],
+  },
+  {
+    slug: "client-reputation",
+    title: "Northwind Cycles",
+    path: "/clients/northwind-cycles?demo=both&tab=reputation",
+    must: ["Sender rating", "Well under the 0.30% limit.", "See Suggestions."],
+  },
+  {
     slug: "evals",
-    title: "Evals",
+    title: "Why rules",
     path: "/evals",
-    must: ["How the model's list scored", "The four bars", "By set, beside rules alone"],
+    must: [
+      "Rules decide what to fix. The model only suggests.",
+      "So the rules ship",
+      "What this does not prove",
+      "The four bars",
+      "By set, beside rules alone",
+    ],
   },
   {
     slug: "about",
@@ -189,7 +233,7 @@ const WIDTHS = [
   { width: 390, height: 844 },
 ];
 // The page ground in each theme (the `page` token): how the script knows the theme took.
-const PAGE_GROUND = { light: "rgb(241, 244, 242)", dark: "rgb(19, 28, 26)" };
+const PAGE_GROUND = { light: "rgb(246, 246, 244)", dark: "rgb(22, 23, 25)" };
 
 // Nothing moves in a shot. The development server's own badge is not part of the page.
 const STILL = `
@@ -436,8 +480,10 @@ async function adminSession(browser) {
   await page.getByText("Signed in as admin.").waitFor();
   await page.goto(`${BASE}/clients/oakhaven-outfitters`, { waitUntil: "networkidle" });
   if ((await page.getByRole("button", { name: /^Reopen/ }).count()) === 0) {
+    // A suggestion's button is inside its row: open the first one.
+    await page.locator("#panel-overview .ai-list .row-toggle").first().click();
     const saved = page.waitForResponse((response) => response.url().endsWith("/handled"));
-    await page.getByRole("button", { name: "Mark handled" }).first().click();
+    await page.getByRole("button", { name: "Mark as handled" }).first().click();
     if (!(await saved).ok()) {
       throw new Error("state 16: the handled click was not saved by the local backend");
     }
@@ -539,7 +585,7 @@ function readme(shots, also) {
     "",
     "## The three checks",
     "",
-    `Computed in the browser on every one of the screenshots, and on the eval table, "About this demo" and one client's report in the same two themes and two widths (${also.length} more pages, no screenshot kept): ${all.length} pages in all. The command exits non-zero if any fails.`,
+    `Computed in the browser on every one of the screenshots, and on the first screen, a client's Records and Reputation tabs, "Why rules", "About this demo" and one client's report in the same two themes and two widths (${also.length} more pages, no screenshot kept): ${all.length} pages in all. The command exits non-zero if any fails.`,
     "",
     "| Check | Result |",
     "|---|---|",

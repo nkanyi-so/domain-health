@@ -164,8 +164,9 @@ readme:
 screens:
 	@bash scripts/screens.sh $(EMULATOR_PROJECT)
 
-# Free. One journey in a real Chromium on the same local servers, as a visitor: the home page
-# lists twelve clients, a client page shows fixes above advisory risks, and a risk marked handled
-# is still hidden after a reload. CI's `browser` job runs it. Not part of `make check`.
+# Free. One journey in a real Chromium on the same local servers, as a visitor: the first screen
+# is "Check a domain" and /check redirects to it, /clients lists twelve clients, a client page
+# shows what the rules found above the model's suggestions, and a suggestion marked as handled is
+# still hidden after a reload. CI's `browser` job runs it. Not part of `make check`.
 browser-test:
 	@bash scripts/screens.sh $(EMULATOR_PROJECT) browser-test.mjs
