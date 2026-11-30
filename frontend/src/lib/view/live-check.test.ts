@@ -51,7 +51,7 @@ describe("the words for a refusal", () => {
   });
 
   it("keeps the banner's first and last lines", () => {
-    expect(REFUSAL_TITLE).toBe("That is not a domain this can check");
+    expect(REFUSAL_TITLE).toBe("That is not a domain this can check.");
     expect(NO_LOOKUP).toBe("No lookup was made.");
   });
 });

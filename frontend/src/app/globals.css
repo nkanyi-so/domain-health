@@ -1,83 +1,104 @@
 @import "tailwindcss";
 
+/* Soft off-white and charcoal, never pure white or black. Three status colours, each with a
+   tinted ground. `--ink-3` and `--ink-4` are for strokes, dashes and icons only: as text they
+   are under 4.5:1, so text never uses them. */
 :root {
   color-scheme: light;
-  --page: #f1f4f2;
-  --surface: #ffffff;
-  --sunk: #e6ebe8;
-  --ink: #15201c;
-  --ink-2: #44514c;
-  --ink-3: #59665f;
-  --on-ink: #ffffff;
-  --line: #cdd5d1;
-  --line-strong: #77857f;
-  --pencil-line: #77857f;
-  --accent: #2446c4;
-  --accent-hover: #1b3599;
-  --on-accent: #ffffff;
-  --ok: #1b6a3c;
-  --ok-wash: #e2f1e7;
-  --error: #a8231c;
-  --error-wash: #fbe9e7;
-  --seeded: #84286a;
-  --seeded-wash: #f6e8f1;
-  --notice: #5c4200;
-  --notice-wash: #fcefc4;
-  --notice-line: #8f6a00;
+  --page: #f6f6f4;
+  --surface: #fcfcfb;
+  --sunk: #eeeeeb;
+  --sunk-2: #e5e5e1;
+  --ink: #1e1f21;
+  --ink-2: #61656c;
+  --ink-3: #7b7f87;
+  --ink-4: #b3b5b0;
+  --on-ink: #f6f6f4;
+  --line: #e4e4e0;
+  --line-strong: #d6d6d1;
+  --pencil-line: #7b7f87;
+  --accent: #1e1f21;
+  --accent-hover: #1e1f21;
+  --on-accent: #f6f6f4;
+  --ok: #1b7b53;
+  --ok-wash: #dfefe6;
+  --error: #be361a;
+  --error-wash: #f8e1da;
+  --seeded: #61656c;
+  --seeded-wash: transparent;
+  --notice: #825200;
+  --notice-wash: #f5e9c6;
+  --notice-line: #f5e9c6;
+  --tip: #1e1f21;
+  --on-tip: #f6f6f4;
+  --lift: 0 1px 2px rgb(30 31 33 / 0.1);
+  --float: 0 6px 24px rgb(0 0 0 / 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --page: #131c1a;
-    --surface: #1b2724;
-    --sunk: #0d1513;
-    --ink: #e8eeeb;
-    --ink-2: #b7c3be;
-    --ink-3: #98a6a0;
-    --on-ink: #131c1a;
-    --line: #2f3d39;
-    --line-strong: #71827b;
-    --pencil-line: #71827b;
-    --accent: #9db2ff;
-    --accent-hover: #bdcbff;
-    --on-accent: #0e1740;
-    --ok: #74d39c;
-    --ok-wash: #143524;
-    --error: #ff9a8f;
-    --error-wash: #42191a;
-    --seeded: #e79acd;
-    --seeded-wash: #3a1b31;
-    --notice: #f3d172;
-    --notice-wash: #3a2e0a;
-    --notice-line: #b8942e;
+    --page: #161719;
+    --surface: #1c1d20;
+    --sunk: #222428;
+    --sunk-2: #2b2d32;
+    --ink: #ebebed;
+    --ink-2: #9da0a8;
+    --ink-3: #80848c;
+    --ink-4: #4b4e55;
+    --on-ink: #161719;
+    --line: #2a2c30;
+    --line-strong: #3a3c42;
+    --pencil-line: #80848c;
+    --accent: #ebebed;
+    --accent-hover: #ebebed;
+    --on-accent: #161719;
+    --ok: #56c795;
+    --ok-wash: #173123;
+    --error: #f27961;
+    --error-wash: #3b1d17;
+    --seeded: #9da0a8;
+    --seeded-wash: transparent;
+    --notice: #edb84c;
+    --notice-wash: #382b0e;
+    --notice-line: #382b0e;
+    --tip: #2b2d32;
+    --on-tip: #ebebed;
+    --lift: 0 1px 2px rgb(0 0 0 / 0.4);
+    --float: 0 6px 24px rgb(0 0 0 / 0.18);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #131c1a;
-  --surface: #1b2724;
-  --sunk: #0d1513;
-  --ink: #e8eeeb;
-  --ink-2: #b7c3be;
-  --ink-3: #98a6a0;
-  --on-ink: #131c1a;
-  --line: #2f3d39;
-  --line-strong: #71827b;
-  --pencil-line: #71827b;
-  --accent: #9db2ff;
-  --accent-hover: #bdcbff;
-  --on-accent: #0e1740;
-  --ok: #74d39c;
-  --ok-wash: #143524;
-  --error: #ff9a8f;
-  --error-wash: #42191a;
-  --seeded: #e79acd;
-  --seeded-wash: #3a1b31;
-  --notice: #f3d172;
-  --notice-wash: #3a2e0a;
-  --notice-line: #b8942e;
+  --page: #161719;
+  --surface: #1c1d20;
+  --sunk: #222428;
+  --sunk-2: #2b2d32;
+  --ink: #ebebed;
+  --ink-2: #9da0a8;
+  --ink-3: #80848c;
+  --ink-4: #4b4e55;
+  --on-ink: #161719;
+  --line: #2a2c30;
+  --line-strong: #3a3c42;
+  --pencil-line: #80848c;
+  --accent: #ebebed;
+  --accent-hover: #ebebed;
+  --on-accent: #161719;
+  --ok: #56c795;
+  --ok-wash: #173123;
+  --error: #f27961;
+  --error-wash: #3b1d17;
+  --seeded: #9da0a8;
+  --seeded-wash: transparent;
+  --notice: #edb84c;
+  --notice-wash: #382b0e;
+  --notice-line: #382b0e;
+  --tip: #2b2d32;
+  --on-tip: #ebebed;
+  --lift: 0 1px 2px rgb(0 0 0 / 0.4);
+  --float: 0 6px 24px rgb(0 0 0 / 0.18);
 }
 
 @theme inline {
@@ -90,9 +111,9 @@
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-sunk: var(--sunk);
+  --color-sunk-2: var(--sunk-2);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
   --color-on-ink: var(--on-ink);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
@@ -110,34 +131,32 @@
   --color-notice-wash: var(--notice-wash);
   --color-notice-line: var(--notice-line);
 
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-model: var(--font-newsreader), ui-serif, serif;
-  --font-mono: ui-monospace, monospace;
+  /* Geist for text, Geist Mono for records, domains and values. Both are files in the
+     repository, loaded through next/font in the layout. */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-model: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --radius-sheet: 3px;
-  --radius-control: 6px;
-  --radius-chip: 999px;
+  --radius-sheet: 8px;
+  --radius-control: 8px;
+  --radius-chip: 6px;
 
-  /* One breakpoint. Below it everything is one column. */
-  --breakpoint-wide: 64rem;
+  /* One breakpoint. Below it the gutters are 16 and the header is two rows. */
+  --breakpoint-wide: 48rem;
 
-  --text-title: 1.5rem;
-  --text-title--line-height: 1.875rem;
-  --text-heading: 1.125rem;
-  --text-heading--line-height: 1.625rem;
+  --text-title: 1.875rem;
+  --text-title--line-height: 2.125rem;
+  --text-heading: 1.0625rem;
+  --text-heading--line-height: 1.375rem;
   --text-lead: 1rem;
   --text-lead--line-height: 1.5rem;
   --text-body: 0.9375rem;
-  --text-body--line-height: 1.375rem;
-  --text-small: 0.8125rem;
-  --text-small--line-height: 1.125rem;
-  --text-tag: 0.75rem;
+  --text-body--line-height: 1.4375rem;
+  --text-small: 0.84375rem;
+  --text-small--line-height: 1.25rem;
+  --text-tag: 0.78125rem;
   --text-tag--line-height: 1rem;
-  --text-model-title: 1.0625rem;
-  --text-model-title--line-height: 1.5rem;
-  --text-model: 0.9375rem;
-  --text-model--line-height: 1.4375rem;
-  --text-record: 0.8125rem;
+  --text-record: 0.78125rem;
   --text-record--line-height: 1.25rem;
 }
 
@@ -146,24 +165,18 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 0.9375rem;
-  line-height: 1.375rem;
-}
-
-/* The three sizes that grow at the wide breakpoint. */
-@media (width >= 64rem) {
-  :root {
-    --text-title: 1.875rem;
-    --text-title--line-height: 2.25rem;
-    --text-heading: 1.25rem;
-    --text-heading--line-height: 1.75rem;
-    --text-lead: 1.0625rem;
-    --text-lead--line-height: 1.625rem;
-  }
+  line-height: 1.4375rem;
+  font-feature-settings: "ss01", "cv11";
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--page);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -177,14 +190,18 @@ body {
 
 /* ---------------------------------------------------------------------------------------------
    Everything below is built from the tokens above.
-   Component heights (40, 44, 56 ...) live here, so class names in the markup only ever use the
-   eight spacing steps.
+   Component heights (24, 40, 44, 56 ...) live here, so class names in the markup only ever use
+   the spacing steps.
    --------------------------------------------------------------------------------------------- */
 
 @theme inline {
-  /* Content 1184 wide plus 32 of padding on each side; the field and the sign-in column are 420. */
-  --container-content: 78rem;
+  /* The reading column is 680 wide and the header 1120, each plus 32 of padding on each side;
+     the sign-in column is 420. */
+  --container-content: 46.5rem;
+  --container-header: 74rem;
   --container-field: 26.25rem;
+  --container-detail: 35rem;
+  --container-lead: 31rem;
 }
 
 html {
@@ -199,86 +216,107 @@ a,
 button,
 input {
   transition:
-    color 120ms ease-out,
-    background-color 120ms ease-out,
-    border-color 120ms ease-out;
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    opacity 150ms ease-out;
 }
 
-/* The type scale. `text-title`, `text-heading` and `text-lead` grow at the wide breakpoint; they
-   are written out here because an inline theme value cannot be changed from a media query. */
+/* The type scale. `t-title` grows at the wide breakpoint; it is written out here because an
+   inline theme value cannot be changed from a media query. */
 @utility t-title {
-  font-size: 1.5rem;
-  line-height: 1.875rem;
+  font-size: 1.875rem;
+  line-height: 1.12;
   font-weight: 600;
-  font-stretch: 82%;
-  @media (width >= 64rem) {
-    font-size: 1.875rem;
-    line-height: 2.25rem;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  @media (width >= 48rem) {
+    font-size: 2.25rem;
+    line-height: 1.1;
   }
+}
+
+@utility t-verdict {
+  font-size: 1.375rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 @utility t-heading {
-  font-size: 1.125rem;
-  line-height: 1.625rem;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
   font-weight: 600;
-  font-stretch: 88%;
-  @media (width >= 64rem) {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
-  }
+  letter-spacing: -0.02em;
 }
 
 @utility t-lead {
   font-size: 1rem;
   line-height: 1.5rem;
-  @media (width >= 64rem) {
-    font-size: 1.0625rem;
-    line-height: 1.625rem;
-  }
 }
 
 @utility t-body {
   font-size: 0.9375rem;
-  line-height: 1.375rem;
+  line-height: 1.4375rem;
+}
+
+@utility t-detail {
+  font-size: 0.875rem;
+  line-height: 1.55;
 }
 
 @utility t-small {
-  font-size: 0.8125rem;
-  line-height: 1.125rem;
+  font-size: 0.84375rem;
+  line-height: 1.25rem;
 }
 
 @utility t-tag {
-  font-size: 0.75rem;
+  font-size: 0.78125rem;
   line-height: 1rem;
   font-weight: 500;
 }
 
-/* Only text a model wrote is set in the serif. */
-@utility t-model-title {
-  font-family: var(--font-newsreader), ui-serif, serif;
+/* A row's name: 15 px, medium. */
+@utility t-name {
+  font-size: 0.9375rem;
+  line-height: 1.3125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* A figure set large at the right of its row. */
+@utility t-figure {
   font-size: 1.0625rem;
   line-height: 1.5rem;
   font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* What the model wrote. It is told apart by its dashed line and its tag, not by a typeface. */
+@utility t-model-title {
+  font-size: 0.9375rem;
+  line-height: 1.3125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   max-width: 62ch;
 }
 
 @utility t-model {
-  font-family: var(--font-newsreader), ui-serif, serif;
-  font-size: 0.9375rem;
-  line-height: 1.4375rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
   font-weight: 400;
   max-width: 62ch;
 }
 
 @utility t-record {
-  font-family: ui-monospace, monospace;
-  font-size: 0.8125rem;
-  line-height: 1.25rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.78125rem;
+  line-height: 1.55;
   overflow-wrap: anywhere;
 }
 
 @utility t-mono {
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   overflow-wrap: anywhere;
 }
 
@@ -288,156 +326,192 @@ input {
 
 @layer components {
   .link {
-    color: var(--accent);
+    color: var(--ink);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
   }
   .link:hover {
-    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
   }
 
-  /* Buttons: 44 high on a phone, 40 at the wide breakpoint. */
+  /* Buttons are 44 high at every width. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     min-height: 2.75rem;
-    padding: 0 1rem;
-    border-radius: 6px;
+    padding: 0 1.125rem;
+    border-radius: 8px;
     border: 1px solid transparent;
-    font-size: 0.9375rem;
-    line-height: 1.375rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
     font-weight: 500;
     text-align: center;
     cursor: pointer;
   }
-  @media (width >= 64rem) {
-    .btn {
-      min-height: 2.5rem;
-    }
-  }
   .btn-primary {
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--ink);
+    color: var(--on-ink);
   }
   .btn-primary:hover {
-    background: var(--accent-hover);
+    opacity: 0.8;
   }
   .btn-secondary {
-    background: var(--surface);
-    border-color: var(--line-strong);
+    background: transparent;
+    border-color: var(--ink);
     color: var(--ink);
   }
   .btn-secondary:hover {
-    border-color: var(--ink);
+    background: var(--sunk);
+  }
+  .btn-soft {
+    background: var(--sunk);
+    color: var(--ink);
+  }
+  .btn-soft:hover {
+    background: var(--sunk-2);
   }
   .btn-quiet {
     padding: 0;
-    color: var(--accent);
+    color: var(--ink);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
   }
   .btn-quiet:hover {
-    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
   }
   /* Disabled, whatever kind it was: it stays focusable and a sentence nearby says why. */
   .btn[aria-disabled="true"],
   .btn[aria-disabled="true"]:hover {
-    background: var(--page);
-    border: 1px dashed var(--line-strong);
-    color: var(--ink-3);
+    background: var(--sunk-2);
+    border-color: transparent;
+    color: var(--ink-2);
+    opacity: 1;
     text-decoration: none;
     cursor: not-allowed;
-  }
-  .btn-theme {
-    min-height: 2.75rem;
-  }
-  @media (width >= 64rem) {
-    .btn-theme {
-      min-height: 2.25rem;
-    }
   }
 
   .field {
     display: block;
     width: 100%;
     height: 2.75rem;
-    padding: 0 0.75rem;
+    padding: 0 0.875rem;
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    border-radius: 6px;
+    border-radius: 8px;
     color: var(--ink);
-    font-family: ui-monospace, monospace;
     font-size: 1rem;
   }
-  .field-plain {
-    font-family: inherit;
+  .field:focus {
+    border-color: var(--ink);
   }
-  .field::placeholder {
-    color: var(--ink-3);
+  .field::placeholder,
+  .domain-field input::placeholder {
+    color: var(--ink-2);
   }
   .field[aria-invalid="true"] {
-    border: 2px solid var(--error);
+    border-color: var(--error);
   }
   .field[readonly] {
     background: var(--page);
-    color: var(--ink-3);
+    color: var(--ink-2);
+  }
+
+  /* The domain field: one box that holds the input and its button. The ring is drawn around
+     the whole box. */
+  .domain-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3.5rem;
+    padding: 0 0.375rem 0 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    transition: border-color 150ms ease-out;
+  }
+  .domain-field input {
+    flex: 1;
+    min-width: 0;
+    height: 2.75rem;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    outline: none;
+  }
+  .domain-field:has(input:focus-visible) {
+    border-color: var(--ink);
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .domain-field[data-invalid="true"] {
+    border-color: var(--error);
+  }
+  .domain-field input[readonly] {
+    color: var(--ink-2);
   }
 
   /* Status chips: say a status, cannot be pressed. */
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.375rem;
     min-height: 1.5rem;
+    max-width: 100%;
     padding: 0 0.5rem;
-    border: 1px solid transparent;
-    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
     font-size: 0.8125rem;
     line-height: 1.125rem;
     font-weight: 500;
-    font-stretch: 100%;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
   .chip svg {
+    flex: none;
     width: 0.875rem;
     height: 0.875rem;
   }
   .chip-fixes {
     background: var(--ink);
+    border-color: var(--ink);
     color: var(--on-ink);
   }
   .chip-ok {
-    background: var(--ok-wash);
-    border-color: var(--ok);
-    color: var(--ok);
+    border-color: var(--line-strong);
+    color: var(--ink);
   }
-  .chip-advisory {
+  .chip-advisory,
+  .chip-muted,
+  .chip-more {
+    background: transparent;
     border: 1px dashed var(--pencil-line);
     color: var(--ink-2);
   }
-  .chip-muted {
-    border: 1px dashed var(--pencil-line);
-    color: var(--ink-3);
-  }
   .chip-missed {
-    background: var(--error-wash);
     border-color: var(--error);
-    color: var(--error);
+    color: var(--ink);
   }
   .chip-live {
-    background: var(--surface);
-    border-color: var(--ok);
-    color: var(--ok);
+    border-color: var(--line-strong);
+    color: var(--ink-2);
   }
+  .chip-warn,
   .chip-admin {
     background: var(--notice-wash);
-    border-color: var(--notice-line);
+    border-color: var(--notice-wash);
     color: var(--notice);
   }
+  .chip-mono {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
 
-  /* The one colour that means "made up for the demo". */
+  /* "Made up for the demo": a dotted outline, on every seeded figure, check and fix. */
   .tag-seeded {
     display: inline-flex;
     align-items: center;
@@ -445,158 +519,524 @@ input {
     padding: 0 0.375rem;
     background: var(--seeded-wash);
     border: 1px dotted var(--seeded);
-    border-radius: 999px;
+    border-radius: 6px;
     color: var(--seeded);
     font-size: 0.75rem;
     line-height: 1rem;
     font-weight: 500;
-    font-stretch: 100%;
+    letter-spacing: 0;
     white-space: nowrap;
   }
 
-  /* Ink: what the rules found. */
+  /* The signature of the piece. Decided by code: a solid line and "Rule". Suggested by the
+     model: a dashed line and "AI suggestion". The two never share a container. */
+  .tag-rule,
+  .tag-ai {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    height: 1.5rem;
+    padding: 0 0.5625rem;
+    border-radius: 6px;
+    font-size: 0.78125rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .tag-rule {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  .tag-ai {
+    border: 1px dashed var(--pencil-line);
+    color: var(--ink-2);
+  }
+  .tag-rule::before,
+  .tag-ai::before {
+    content: "";
+    display: inline-block;
+    width: 0.875rem;
+  }
+  .tag-rule::before {
+    border-top: 2px solid var(--ink);
+  }
+  .tag-ai::before {
+    border-top: 2px dashed var(--pencil-line);
+  }
+  .rule-list {
+    border-top: 2px solid var(--ink);
+  }
+  .ai-list {
+    border-top: 2px dashed var(--pencil-line);
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .ai-list > * + * {
+    border-top: 1px dashed var(--line-strong);
+  }
+  .hairline-list {
+    border-top: 1px solid var(--line);
+  }
+  .rule-list > *,
+  .hairline-list > * {
+    border-bottom: 1px solid var(--line);
+  }
+  .rule-under {
+    display: inline-block;
+    padding-bottom: 0.3125rem;
+    border-bottom: 2px solid var(--ink);
+    color: var(--ink);
+  }
+  .ai-under {
+    display: inline-block;
+    padding-bottom: 0.3125rem;
+    border-bottom: 2px dashed var(--pencil-line);
+  }
+
+  /* A row that opens. The name is the button; a press anywhere on the head works it, and the
+     ring is drawn around the head. The "i" is a control of its own. */
+  .row-head {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) 1.125rem;
+    gap: 0 1rem;
+    align-items: start;
+    margin: 0 -0.75rem;
+    padding: 0.875rem 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 150ms ease-out;
+  }
+  .row-head[data-still="true"] {
+    cursor: default;
+  }
+  .row-head[data-still="true"]:hover {
+    background: transparent;
+  }
+  .row-head:hover {
+    background: var(--sunk);
+  }
+  .row-head:has(.row-toggle:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+  }
+  .row-toggle {
+    text-align: left;
+    cursor: pointer;
+  }
+  .row-toggle:focus-visible {
+    outline: none;
+  }
+  .row-tag {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+  .row-chevron {
+    margin-top: 0.25rem;
+    color: var(--ink-3);
+    transition: transform 200ms ease-out;
+  }
+  .row-chevron[data-open="true"] {
+    transform: rotate(90deg);
+  }
+  .row-body {
+    max-width: 35rem;
+    padding: 0.125rem 0 1.5rem 2.25rem;
+    animation: rise 400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @media (width < 48rem) {
+    .row-body {
+      padding-left: 0;
+    }
+  }
+  .row-label {
+    margin-bottom: 0.3125rem;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    color: var(--ink-2);
+  }
+
+  /* A whole row that is a link: a client in the list, the way on to the clients. */
+  .row-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 1.125rem;
+    gap: 0 1rem;
+    align-items: center;
+    margin: 0 -0.75rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+  }
+  .row-link:hover {
+    background: var(--sunk);
+  }
+  .row-link:focus-visible {
+    outline-offset: -2px;
+  }
+  .row-link svg {
+    color: var(--ink-3);
+  }
+  @media (width < 48rem) {
+    .row-link {
+      grid-template-columns: minmax(0, 1fr) 1.125rem;
+    }
+    .row-link .row-count {
+      grid-column: 1;
+      grid-row: 2;
+      margin-top: 0.125rem;
+    }
+    .row-link svg {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+
+  /* The "i" beside a name or a heading. A real button: its note opens on hover and on keyboard
+     focus, and Escape puts it away. The note hangs from the line the button sits in. */
+  .tip-line {
+    position: relative;
+  }
+  .tip {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    vertical-align: -3px;
+    margin-left: 0.25rem;
+    border-radius: 999px;
+    color: var(--ink-3);
+    cursor: help;
+  }
+  /* A hit area 44 square around a 16 px mark. */
+  .tip::before {
+    content: "";
+    position: absolute;
+    inset: -0.875rem;
+  }
+  .tip-note {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.375rem);
+    z-index: 9;
+    width: 18.125rem;
+    max-width: 100%;
+    padding: 0.75rem 0.875rem;
+    border-radius: 8px;
+    background: var(--tip);
+    color: var(--on-tip);
+    box-shadow: var(--float);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-align: left;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition:
+      opacity 150ms ease-out,
+      transform 150ms ease-out,
+      visibility 150ms;
+  }
+  .tip:hover + .tip-note,
+  .tip:focus-visible + .tip-note,
+  .tip[data-open="true"] + .tip-note {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .tip[data-open="false"] + .tip-note {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /* The exact DNS record to add, with its Copy button. */
+  .copy-block {
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .copy-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.375rem 0.375rem 1.125rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+  .copy-head .btn {
+    margin-left: auto;
+    min-width: 5.25rem;
+    padding: 0 1rem;
+    font-size: 0.8125rem;
+  }
+  .copy-grid {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 0.5625rem 0.875rem;
+    padding: 1rem 1.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .copy-grid dt {
+    color: var(--ink-2);
+  }
+
+  /* The three sections of a client's page. */
+  .tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--sunk);
+  }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 0.875rem;
+    border-radius: 7px;
+    color: var(--ink-2);
+    font-size: 0.84375rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tab[aria-selected="true"] {
+    background: var(--surface);
+    box-shadow: var(--lift);
+    color: var(--ink);
+  }
+  .tab:focus-visible {
+    outline-offset: 1px;
+  }
+  .tab-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--error);
+  }
+
+  /* The four tiles at the top of a client's overview. */
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 0.875rem 0.8125rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    text-align: left;
+    cursor: pointer;
+  }
+  .tile:hover {
+    border-color: var(--ink-3);
+  }
+
+  /* A share of a limit: the bar fills to the reading, and the tick at the end is the limit. */
+  .meter {
+    position: relative;
+    width: 13.75rem;
+    max-width: 100%;
+    height: 4px;
+    margin-top: 0.8125rem;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+  .meter::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--ink);
+  }
+  .meter > span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 2px;
+    background: var(--ink);
+  }
+  /* Tenths of the limit. */
+  .meter-0 {
+    width: 0;
+  }
+  .meter-1 {
+    width: 10%;
+  }
+  .meter-2 {
+    width: 20%;
+  }
+  .meter-3 {
+    width: 30%;
+  }
+  .meter-4 {
+    width: 40%;
+  }
+  .meter-5 {
+    width: 50%;
+  }
+  .meter-6 {
+    width: 60%;
+  }
+  .meter-7 {
+    width: 70%;
+  }
+  .meter-8 {
+    width: 80%;
+  }
+  .meter-9 {
+    width: 90%;
+  }
+  .meter-10 {
+    width: 100%;
+  }
+  .meter[data-over="true"] > span,
+  .meter[data-over="true"]::after {
+    background: var(--error);
+  }
+
+  /* What the rules found, in a box: the report's fix list and the eval tables. */
   .sheet {
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    border-radius: 3px;
+    border-radius: 8px;
   }
   .fix-item {
     padding: 1rem;
-    border-left: 4px solid var(--ink);
   }
   .fix-item + .fix-item {
     border-top: 1px solid var(--line);
   }
 
-  /* Pencil: what the model picked. Straight on the page ground, dashed. */
+  /* What the model picked, in a box: dashed, straight on the page ground. */
   .pencil {
     border: 1px dashed var(--pencil-line);
-    border-radius: 3px;
+    border-radius: 8px;
   }
   .pencil > * {
     padding: 1rem;
   }
   .pencil > * + * {
-    border-top: 1px dashed var(--pencil-line);
-  }
-  /* Unavailable: a strip of hatch down the left edge, never behind text. */
-  .hatch {
-    padding-left: 1.75rem;
-    background-image: repeating-linear-gradient(
-      45deg,
-      var(--line) 0,
-      var(--line) 1px,
-      transparent 1px,
-      transparent 8px
-    );
-    background-size: 12px 100%;
-    background-repeat: no-repeat;
+    border-top: 1px dashed var(--line-strong);
   }
 
+  /* A notice: a tinted ground, a state mark, a title and a line under it. No border. */
   .banner {
-    display: flex;
-    gap: 0.5rem;
-    padding: 0.75rem;
-    border: 1px solid;
-    border-radius: 3px;
-  }
-  @media (width >= 64rem) {
-    .banner {
-      padding: 1rem;
-    }
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: 8px;
+    animation: rise 400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   .banner > svg {
-    flex: none;
-    margin-top: 0.1875rem;
+    margin-top: 1px;
   }
   .banner-title {
-    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+  .banner-title ~ * {
+    margin-top: 0.1875rem;
+    font-size: 0.84375rem;
+    line-height: 1.5;
+    color: var(--ink-2);
   }
   .banner-notice {
     background: var(--notice-wash);
-    border-color: var(--notice-line);
-  }
-  .banner-notice > svg,
-  .banner-notice .banner-title {
-    color: var(--notice);
   }
   .banner-error {
     background: var(--error-wash);
-    border-color: var(--error);
-  }
-  .banner-error > svg,
-  .banner-error .banner-title {
-    color: var(--error);
   }
   .banner-ok {
     background: var(--ok-wash);
-    border-color: var(--ok);
   }
-  .banner-ok > svg,
-  .banner-ok .banner-title {
-    color: var(--ok);
+  /* The saved-copy notice has a button at its right. */
+  .banner-action {
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    padding-right: 0.5rem;
+  }
+  .banner-action > .btn {
+    padding: 0 0.875rem;
+  }
+  @media (width < 48rem) {
+    .banner-action {
+      grid-template-columns: 1.25rem minmax(0, 1fr);
+    }
+    .banner-action > .btn {
+      grid-column: 2;
+      justify-self: start;
+      padding: 0;
+    }
   }
 
-  /* Full-width strips under the header: the admin bar and the fallback notice. */
+  /* The admin bar: a full-width strip under the header. */
   .strip {
     background: var(--notice-wash);
-    border-bottom: 1px solid var(--notice-line);
-  }
-  .strip svg {
-    flex: none;
-    color: var(--notice);
   }
 
   .well {
     background: var(--sunk);
-    border-radius: 3px;
-    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    padding: 0.8125rem 1rem;
+  }
+
+  /* The closing note under a result. */
+  .aside-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 8px;
+    background: var(--sunk);
+    animation: rise 400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   .placeholder-bar {
     height: 0.75rem;
+    background: var(--sunk-2);
+    border-radius: 4px;
+    animation: pulse 1s ease-in-out infinite;
+  }
+  .placeholder-bar + .placeholder-bar {
+    height: 0.625rem;
     background: var(--sunk);
-    border-radius: 3px;
-    animation: placeholder 1.2s ease-in-out infinite alternate;
   }
 
-  /* A client list row: 56 high at the wide breakpoint, 96 or more on a phone. */
-  .client-row {
-    position: relative;
-    min-height: 6rem;
-  }
-  @media (width >= 64rem) {
-    .client-row {
-      min-height: 3.5rem;
-    }
-  }
-  .client-row:hover {
-    background: var(--surface);
-  }
-  .client-row:has(a:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
-  }
-  /* The ring is drawn around the whole row instead of around the name alone. */
-  .client-row a:focus-visible {
-    outline: none;
-  }
-  .client-row a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
+  /* A check that is still being looked up. */
+  .pulse-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 6px;
+    border-radius: 999px;
+    background: var(--ink);
+    animation: pulse 1s ease-in-out infinite;
   }
 
-  /* A hit area 44 high on a phone for links that stand alone (header, footer). */
+  /* A hit area 44 high for links that stand alone (the way back, the footer). */
   .tap {
     display: inline-flex;
     align-items: center;
+    gap: 0.375rem;
     min-height: 2.75rem;
-  }
-  @media (width >= 64rem) {
-    .tap {
-      min-height: 0;
-    }
   }
 
   .skip-link {
@@ -604,10 +1044,13 @@ input {
     left: 0.5rem;
     top: 0.5rem;
     z-index: 10;
-    padding: 0.5rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    border-radius: 6px;
+    border-radius: 8px;
     color: var(--ink);
     transform: translateY(-200%);
   }
@@ -615,41 +1058,50 @@ input {
     transform: none;
   }
 
-  /* The header is 56 high at the wide breakpoint; on a phone it is two rows. */
-  @media (width >= 64rem) {
-    .header-row {
-      min-height: 3.5rem;
-    }
-  }
-
   .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5625rem;
+    min-height: 2.75rem;
+    font-size: 0.84375rem;
     font-weight: 600;
-    font-stretch: 82%;
+    letter-spacing: -0.01em;
     color: var(--ink);
   }
 
   .nav-link {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
     min-height: 2.75rem;
-    border-bottom: 2px solid transparent;
+    font-size: 0.84375rem;
     color: var(--ink-2);
   }
   .nav-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .nav-link[aria-current="page"] {
-    border-bottom-color: var(--ink);
     color: var(--ink);
   }
-  @media (width >= 64rem) {
-    .nav-link {
-      min-height: 2.25rem;
-    }
+  .nav-link[aria-current] {
+    color: var(--ink);
+    font-weight: 500;
   }
 
-  /* The theme switch names what it will do, so its words follow the theme without any script. */
+  /* The theme switch: one square button. Its picture follows the theme without any script. */
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.75rem;
+    border-radius: 8px;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .theme-switch:hover {
+    background: var(--sunk-2);
+    color: var(--ink);
+  }
   .when-dark {
     display: none;
   }
@@ -668,26 +1120,33 @@ input {
     }
   }
 
-  /* The client list's fixed columns: two chips at 176 and the snapshot at 152. */
-  .col-chip {
-    width: 11rem;
-  }
-  .col-snapshot {
-    width: 9.5rem;
-  }
-
   /* A row that has just changed lists opens in 160 ms. */
   .row-in {
     animation: row-in 160ms ease-out;
   }
+  .rise {
+    animation: rise 400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
 }
 
-@keyframes placeholder {
-  from {
+@keyframes pulse {
+  0%,
+  100% {
     opacity: 1;
   }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
   to {
-    opacity: 0.6;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -710,26 +1169,28 @@ input {
     color-scheme: light;
     --page: #ffffff;
     --surface: #ffffff;
-    --sunk: #e6ebe8;
-    --ink: #15201c;
-    --ink-2: #44514c;
-    --ink-3: #59665f;
+    --sunk: #eeeeeb;
+    --sunk-2: #e5e5e1;
+    --ink: #1e1f21;
+    --ink-2: #61656c;
+    --ink-3: #7b7f87;
+    --ink-4: #b3b5b0;
     --on-ink: #ffffff;
-    --line: #cdd5d1;
-    --line-strong: #77857f;
-    --pencil-line: #77857f;
-    --accent: #2446c4;
-    --accent-hover: #1b3599;
+    --line: #e4e4e0;
+    --line-strong: #d6d6d1;
+    --pencil-line: #7b7f87;
+    --accent: #1e1f21;
+    --accent-hover: #1e1f21;
     --on-accent: #ffffff;
-    --ok: #1b6a3c;
-    --ok-wash: #e2f1e7;
-    --error: #a8231c;
-    --error-wash: #fbe9e7;
-    --seeded: #84286a;
-    --seeded-wash: #f6e8f1;
-    --notice: #5c4200;
-    --notice-wash: #fcefc4;
-    --notice-line: #8f6a00;
+    --ok: #1b7b53;
+    --ok-wash: #dfefe6;
+    --error: #be361a;
+    --error-wash: #f8e1da;
+    --seeded: #61656c;
+    --seeded-wash: transparent;
+    --notice: #825200;
+    --notice-wash: #f5e9c6;
+    --notice-line: #f5e9c6;
   }
   .no-print,
   .btn,

@@ -1,53 +1,29 @@
-// Small parts used on every screen: chips, the seeded tag, banners and the facts list.
+// Small parts used on every screen: the seeded tag, the Rule and AI suggestion tags, banners,
+// the facts list and the placeholder bars.
 
 import type { ReactElement, ReactNode } from "react";
-import type { AdvisoryChip as AdvisoryChipModel } from "@/lib/view/clients";
-import { fixesText } from "@/lib/view/clients";
-import { CrossCircle, DashCircle, InfoCircle, TickCircle } from "./icons";
+import { StateMark } from "./icons";
 
 export function SeededTag(): ReactElement {
   return <span className="tag-seeded">seeded</span>;
 }
 
-/** "1 fix", "3 fixes" in ink, or "Nothing to fix" in the healthy colours. */
-export function FixesChip({ count }: { count: number }): ReactElement {
-  return count === 0 ? (
-    <span className="chip chip-ok">
-      <TickCircle />
-      {fixesText(0)}
-    </span>
-  ) : (
-    <span className="chip chip-fixes">{fixesText(count)}</span>
-  );
+/** Decided by code. Always with a solid line. */
+export function RuleTag(): ReactElement {
+  return <span className="tag-rule">Rule</span>;
 }
 
-/** Always dashed and never filled: the advisory count is the quiet one. */
-export function AdvisoryChip({ chip }: { chip: AdvisoryChipModel }): ReactElement {
-  if (chip.kind === "unavailable") {
-    return (
-      <span className="chip chip-muted">
-        <DashCircle />
-        {chip.text}
-      </span>
-    );
-  }
-  return (
-    <span className={chip.kind === "count" ? "chip chip-advisory" : "chip chip-muted"}>
-      {chip.text}
-    </span>
-  );
+/** Suggested by the model. Always with a dashed line. */
+export function AiTag(): ReactElement {
+  return <span className="tag-ai">AI suggestion</span>;
 }
 
+/** A bar met or missed, on the eval tables: a mark with its word. */
 export function MetChip({ met }: { met: boolean }): ReactElement {
-  return met ? (
-    <span className="chip chip-ok">
-      <TickCircle />
-      met
-    </span>
-  ) : (
-    <span className="chip chip-missed">
-      <CrossCircle />
-      missed
+  return (
+    <span className="inline-flex items-center gap-2">
+      <StateMark state={met ? "ok" : "fix"} size={18} label={met ? "Met" : "Missed"} />
+      {met ? "met" : "missed"}
     </span>
   );
 }
@@ -61,16 +37,23 @@ export interface BannerProps {
   /** `alert` for errors and refusals; a notice is read with the page. */
   role?: "alert" | "status";
   id?: string;
+  /** A button or a link at the banner's right. */
+  action?: ReactNode;
 }
 
-export function Banner({ tone, title, children, role, id }: BannerProps): ReactElement {
+export function Banner({ tone, title, children, role, id, action }: BannerProps): ReactElement {
   return (
-    <div id={id} role={role} className={`banner banner-${tone}`}>
-      {tone === "notice" ? <InfoCircle /> : tone === "error" ? <CrossCircle /> : <TickCircle />}
-      <div className="measure">
+    <div
+      id={id}
+      role={role}
+      className={`banner banner-${tone} ${action ? "banner-action" : ""}`.trim()}
+    >
+      <StateMark state={tone === "notice" ? "confirm" : tone === "error" ? "fix" : "ok"} />
+      <div>
         <p className="banner-title">{title}</p>
         {children}
       </div>
+      {action}
     </div>
   );
 }
@@ -86,7 +69,7 @@ export function Facts({ facts }: { facts: readonly Fact[] }): ReactElement {
     <dl className="t-small flex flex-col gap-1 wide:flex-row wide:flex-wrap wide:gap-x-8">
       {facts.map((fact) => (
         <div key={fact.label} className="flex gap-2">
-          <dt className="shrink-0 whitespace-nowrap text-ink-3">{fact.label}</dt>
+          <dt className="shrink-0 whitespace-nowrap text-ink-2">{fact.label}</dt>
           <dd className="text-ink">{fact.value}</dd>
         </div>
       ))}
@@ -95,6 +78,10 @@ export function Facts({ facts }: { facts: readonly Fact[] }): ReactElement {
 }
 
 /** A grey bar where text will be. */
-export function PlaceholderBar({ width }: { width: "w-2/5" | "w-1/4" | "w-3/5" }): ReactElement {
+export function PlaceholderBar({
+  width,
+}: {
+  width: "w-1/4" | "w-1/3" | "w-2/5" | "w-3/5" | "w-2/3" | "w-4/5";
+}): ReactElement {
   return <div className={`placeholder-bar ${width}`} />;
 }

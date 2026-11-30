@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ClientList, ClientSummary } from "../api-types";
 import { FALLBACK } from "../fallback";
-import { advisoryChip, clientRows, fixesText, sortClients } from "./clients";
+import { clientRows, fixesText, sortClients } from "./clients";
 
 function client(
   name: string,
@@ -92,16 +92,16 @@ describe("what a row says", () => {
     ],
   };
 
-  it("names its fixes, its advisory count and its snapshot", () => {
+  it("names its fixes, its suggestions in view and its snapshot", () => {
     const rows = clientRows(list, true);
 
     expect(
-      rows.map((row) => [row.name, row.fixes?.text, row.advisory?.text, row.snapshot]),
+      rows.map((row) => [row.name, row.fixes?.text, row.risks, row.risksStatus, row.snapshot]),
     ).toEqual([
-      ["Charlie", "3 fixes", "Risks unavailable", "Today"],
-      ["Alpha", "1 fix", "2 advisory", "Today"],
-      ["Bravo", "Nothing to fix", "No advisory", "Today"],
-      ["Delta", undefined, undefined, "No snapshot today"],
+      ["Charlie", "3 fixes", 0, "unavailable", "Today"],
+      ["Alpha", "1 fix", 2, "ranked", "Today"],
+      ["Bravo", "Nothing to fix", 0, "ranked", "Today"],
+      ["Delta", undefined, null, null, "No snapshot today"],
     ]);
   });
 
@@ -109,17 +109,11 @@ describe("what a row says", () => {
     expect(clientRows(list, false)[0].snapshot).toBe("20 Nov 2026");
   });
 
-  it("has the chips' exact words", () => {
+  it("has the fix count's exact words", () => {
     expect([fixesText(0), fixesText(1), fixesText(2)]).toEqual([
       "Nothing to fix",
       "1 fix",
       "2 fixes",
     ]);
-    expect(advisoryChip("ranked", 0)).toEqual({ kind: "none", text: "No advisory" });
-    expect(advisoryChip("ranked", 2)).toEqual({ kind: "count", text: "2 advisory" });
-    expect(advisoryChip("unavailable", 0)).toEqual({
-      kind: "unavailable",
-      text: "Risks unavailable",
-    });
   });
 });

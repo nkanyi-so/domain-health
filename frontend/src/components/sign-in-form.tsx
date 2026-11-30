@@ -58,7 +58,7 @@ export function SignInForm({ initial, demo }: SignInFormProps): ReactElement {
     }
     if (next === "signed-in") {
       // The session changed: go to the client list and draw the chrome again as the admin.
-      router.push("/");
+      router.push("/clients");
       router.refresh();
       return;
     }

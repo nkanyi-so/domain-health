@@ -89,6 +89,35 @@ export const loadClientPage: (id: string) => Promise<ClientPageLoads> = cache(
   },
 );
 
+/**
+ * Today's snapshot of every client in the list that has one, asked for side by side: the client
+ * list writes each client's line from its own snapshot. One that does not arrive is left out, and
+ * that client's row then shows its counts alone.
+ */
+export async function loadClientPages(list: ClientList): Promise<Record<string, ClientPage>> {
+  const ids = list.clients
+    .filter(
+      (client) => client.today !== null && CLIENT_ID.test(client.id) && client.id.length <= 64,
+    )
+    .map((client) => client.id);
+  const loads = await Promise.all(
+    ids.map(async (id): Promise<PageLoad> => {
+      try {
+        return await loadDay(id, null);
+      } catch {
+        return { kind: "unreachable" };
+      }
+    }),
+  );
+  const pages: Record<string, ClientPage> = {};
+  loads.forEach((load, index) => {
+    if (load.kind === "ok") {
+      pages[ids[index]] = load.page;
+    }
+  });
+  return pages;
+}
+
 /** Can the backend be reached right now? For the pages that load nothing else from it. */
 export const backendReachable: () => Promise<boolean> = cache(async (): Promise<boolean> => {
   const answer = await read("/health");

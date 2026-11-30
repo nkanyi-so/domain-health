@@ -1,111 +1,68 @@
-// The client list (`/`): the claim with its limit, the live-check field, then the twelve clients.
+// The client list (`/clients`): how many need a fix, then the clients in three groups, each
+// with one plain line and a count. The whole row is the link.
 
 import Link from "next/link";
 import type { ReactElement } from "react";
-import type { ClientRow } from "@/lib/view/clients";
+import type { ClientGroup, GroupKind } from "@/lib/view/client-groups";
 import type { ClientListView } from "@/lib/view/screens";
-import { CheckForm } from "./check-form";
 import { FallbackStrip, PageFrame } from "./chrome";
-import { ClaimBlock } from "./claim-block";
-import { AdvisoryChip, FixesChip, PlaceholderBar } from "./parts";
+import { Chevron, type MarkState, StateMark } from "./icons";
+import { PlaceholderBar } from "./parts";
 
-function Chips({ row }: { row: ClientRow }): ReactElement | null {
-  if (!row.fixes || !row.advisory) {
-    return null;
-  }
-  return (
-    <>
-      <FixesChip count={row.fixes.count} />
-      <AdvisoryChip chip={row.advisory} />
-    </>
-  );
-}
+const GROUP_MARK: Record<GroupKind, MarkState> = {
+  fix: "fix",
+  suggestions: "note",
+  clear: "ok",
+  waiting: "pending",
+};
 
-/** A real table at the wide breakpoint; the whole row is the link's hit area. */
-function WideTable({ rows }: { rows: readonly ClientRow[] }): ReactElement {
+function Group({ group }: { group: ClientGroup }): ReactElement {
+  const id = `group-${group.kind}`;
   return (
-    <table className="mt-3 hidden w-full table-fixed border-collapse text-left wide:table">
-      <colgroup>
-        <col />
-        <col className="col-chip" />
-        <col className="col-chip" />
-        <col className="col-snapshot" />
-      </colgroup>
-      <thead>
-        <tr className="t-small bg-sunk text-ink-2">
-          <th scope="col" className="px-4 py-2 font-medium">
-            Client
-          </th>
-          <th scope="col" className="px-4 py-2 font-medium">
-            Fixes
-          </th>
-          <th scope="col" className="px-4 py-2 font-medium">
-            Advisory
-          </th>
-          <th scope="col" className="px-4 py-2 font-medium">
-            Snapshot
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.id} className="client-row border-b border-line">
-            <th scope="row" className="px-4 py-2 font-normal">
-              <Link href={`/clients/${row.id}`} className="font-semibold text-ink">
-                {row.name}
-              </Link>
-              <span className="t-small t-mono block text-ink-3">{row.domain}</span>
-            </th>
-            <td className="px-4 py-2">
-              {row.fixes ? <FixesChip count={row.fixes.count} /> : null}
-            </td>
-            <td className="px-4 py-2">
-              {row.advisory ? <AdvisoryChip chip={row.advisory} /> : null}
-            </td>
-            <td className="t-small px-4 py-2 text-ink-2">{row.snapshot}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/** On a phone: no header row, three short lines per client. */
-function NarrowList({ rows }: { rows: readonly ClientRow[] }): ReactElement {
-  return (
-    <ul className="mt-3 border-t border-line wide:hidden">
-      {rows.map((row) => (
-        <li key={row.id} className="client-row flex flex-col gap-1 border-b border-line px-4 py-3">
-          <Link href={`/clients/${row.id}`} className="font-semibold text-ink">
-            {row.name}
-          </Link>
-          <span className="t-small t-mono text-ink-3">{row.domain}</span>
-          <span className="flex flex-wrap gap-2">
-            <Chips row={row} />
-          </span>
-          <span className="t-small text-ink-2">Snapshot: {row.snapshot}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** State 1: six placeholder rows where the table will be. */
-function LoadingRows(): ReactElement {
-  return (
-    <div aria-busy="true" className="mt-3">
-      <p className="text-ink-2">Loading today&apos;s snapshots</p>
-      <ul className="mt-3 border-t border-line">
-        {[1, 2, 3, 4, 5, 6].map((row) => (
-          <li
-            key={row}
-            className="client-row flex flex-col justify-center gap-2 border-b border-line px-4"
-          >
-            <PlaceholderBar width="w-2/5" />
-            <PlaceholderBar width="w-1/4" />
+    <section aria-labelledby={id} className="mt-10">
+      <h2 id={id} className="t-name mb-2 flex items-center gap-2 font-semibold">
+        <StateMark state={GROUP_MARK[group.kind]} size={18} />
+        {group.title} <span className="font-normal text-ink-2">{group.rows.length}</span>
+      </h2>
+      <ul className="hairline-list">
+        {group.rows.map((row) => (
+          <li key={row.id} className="client-row">
+            <Link href={`/clients/${row.id}`} className="row-link">
+              <span className="min-w-0">
+                <span className="t-name block">{row.name}</span>
+                <span className="t-small mt-0.5 block text-ink-2">{row.summary}</span>
+              </span>
+              <span className="row-count t-small text-ink-2 wide:whitespace-nowrap">
+                {row.count}
+              </span>
+              <Chevron />
+            </Link>
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+const PLACEHOLDERS: readonly ["w-1/4" | "w-1/3" | "w-2/5", "w-3/5" | "w-2/3" | "w-4/5"][] = [
+  ["w-1/3", "w-2/3"],
+  ["w-2/5", "w-4/5"],
+  ["w-1/4", "w-3/5"],
+  ["w-2/5", "w-4/5"],
+  ["w-1/3", "w-2/3"],
+  ["w-2/5", "w-4/5"],
+];
+
+/** State 1: six placeholder rows where the list will be. */
+function LoadingRows(): ReactElement {
+  return (
+    <div aria-hidden="true" className="hairline-list mt-12">
+      {PLACEHOLDERS.map(([name, line], index) => (
+        <div key={index} className="flex flex-col gap-2 py-4">
+          <PlaceholderBar width={name} />
+          <PlaceholderBar width={line} />
+        </div>
+      ))}
     </div>
   );
 }
@@ -116,30 +73,33 @@ export interface ClientListScreenProps {
 }
 
 export function ClientListScreen({ view, demo }: ClientListScreenProps): ReactElement {
-  const fallbackDay = view.kind === "list" ? view.fallbackDay : null;
-  return (
-    <PageFrame strip={fallbackDay ? <FallbackStrip day={fallbackDay} /> : null} demo={demo}>
-      <div className="flex flex-col gap-8 wide:gap-12">
-        <ClaimBlock />
-        <CheckForm off={fallbackDay !== null} />
-        <section aria-labelledby="clients-heading">
-          <h1 id="clients-heading" className="t-title">
-            Clients
-          </h1>
-          <p className="t-small mt-1 text-ink-3">
-            Twelve invented clients on <span className="t-mono">.example</span> domains. Their
-            figures are seeded.
+  if (view.kind === "loading") {
+    return (
+      <PageFrame demo={demo}>
+        <div aria-busy="true">
+          <h1 className="t-title">Fetching today&apos;s results.</h1>
+          <p className="t-lead mt-4 text-ink-2">
+            Twelve clients, checked every day. This can take a few seconds.
           </p>
-          {view.kind === "loading" ? (
-            <LoadingRows />
-          ) : (
-            <>
-              <WideTable rows={view.rows} />
-              <NarrowList rows={view.rows} />
-            </>
-          )}
-        </section>
-      </div>
+          <LoadingRows />
+        </div>
+      </PageFrame>
+    );
+  }
+  return (
+    <PageFrame
+      strip={view.fallbackDay ? <FallbackStrip day={view.fallbackDay} /> : null}
+      demo={demo}
+    >
+      <h1 className="t-title">{view.headline}</h1>
+      <p className="t-lead mt-4 text-ink-2">{view.checked} Open a client to see what to do.</p>
+      {view.groups.map((group) => (
+        <Group key={group.kind} group={group} />
+      ))}
+      <p className="t-small mt-10 text-ink-2">
+        These twelve companies are invented for the demo, and so are their DNS answers and figures.
+        The schedule and the rules are real.
+      </p>
     </PageFrame>
   );
 }

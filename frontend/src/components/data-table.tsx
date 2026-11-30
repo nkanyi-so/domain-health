@@ -25,9 +25,9 @@ export function DataTable({ caption, columns, rows, numeric = [] }: DataTablePro
       <table className="sheet mt-3 hidden w-full border-separate border-spacing-0 wide:table">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="t-small bg-sunk text-ink-2">
+          <tr className="t-small text-ink-2">
             {columns.map((column, index) => (
-              <th key={column} scope="col" className={`px-4 py-2 font-medium ${align(index)}`}>
+              <th key={column} scope="col" className={`px-4 py-3 font-medium ${align(index)}`}>
                 {column}
               </th>
             ))}
@@ -41,7 +41,7 @@ export function DataTable({ caption, columns, rows, numeric = [] }: DataTablePro
                   <th
                     key={columns[index]}
                     scope="row"
-                    className="border-t border-line px-4 py-3 text-left font-semibold"
+                    className="border-t border-line px-4 py-3 text-left font-medium"
                   >
                     {cell}
                   </th>
@@ -61,11 +61,11 @@ export function DataTable({ caption, columns, rows, numeric = [] }: DataTablePro
       <ul className="sheet mt-3 wide:hidden" aria-label={caption}>
         {rows.map((row, rowIndex) => (
           <li key={row.key} className={`p-4 ${rowIndex > 0 ? "border-t border-line" : ""}`}>
-            <p className="font-semibold">{row.cells[0]}</p>
+            <p className="font-medium">{row.cells[0]}</p>
             <dl className="mt-2 flex flex-col gap-1">
               {columns.slice(1).map((column, index) => (
                 <div key={column} className="flex flex-wrap items-center gap-x-2">
-                  <dt className="t-small text-ink-3">{column}</dt>
+                  <dt className="t-small text-ink-2">{column}</dt>
                   <dd>{row.cells[index + 1]}</dd>
                 </div>
               ))}

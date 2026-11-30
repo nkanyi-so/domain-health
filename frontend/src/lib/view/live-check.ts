@@ -16,7 +16,7 @@ export type RefusalReason =
   | "port"
   | "not_a_name";
 
-export const REFUSAL_TITLE = "That is not a domain this can check";
+export const REFUSAL_TITLE = "That is not a domain this can check.";
 export const NO_LOOKUP = "No lookup was made.";
 
 const REFUSALS: Readonly<Record<RefusalReason, string>> = {
@@ -106,6 +106,14 @@ export function finishedAnnouncement(result: LiveCheckResult): string {
 export function lookingUp(domain: string): string {
   return `Looking up DNS records for ${domain}.`;
 }
+
+/**
+ * "See a sample result": the check page's own demo state, a check of example.com as the live
+ * check once answered it. Nothing is looked up and none of a visitor's checks is spent.
+ */
+export const SAMPLE_ADDRESS = "/?domain=example.com&demo=result";
+/** "See a full client": a seeded client that has both fixes and suggestions. */
+export const SAMPLE_CLIENT = "northwind-cycles";
 
 /** Where a form leaves word, for this browser tab only, that the visitor pressed "Check domain". */
 export const START_KEY = "dh-start-check";

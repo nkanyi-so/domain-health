@@ -1,30 +1,39 @@
 "use client";
 
-// The live check (`/check`): the form and whatever the check came back with. The check itself is
-// a POST to this site's own route, made only when the visitor presses "Check domain": here, or on
-// another page's form, which leaves a marker for this tab that this page takes as it opens. An
-// address that names a domain fills the field and nothing more, so a shared link, a prefetch or
-// a crawler never spends one of a visitor's five checks or one of the day's 200.
+// Check a domain (`/`): the field and whatever the check came back with. The check itself is a
+// POST to this site's own route, made only when the visitor presses "Check". An address that
+// names a domain fills the field and nothing more, so a shared link, a prefetch or a crawler
+// never spends one of a visitor's five checks or one of the day's 200.
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, type ReactElement, useEffect, useState } from "react";
 import type { LiveCheckResult } from "@/lib/api-types";
-import { checkRows } from "@/lib/view/checks";
 import { formatTime } from "@/lib/view/format";
 import {
   type LiveCheckView,
   NO_LOOKUP,
   REFUSAL_TITLE,
+  SAMPLE_ADDRESS,
+  SAMPLE_CLIENT,
   finishedAnnouncement,
+  leaveStart,
   liveCheckView,
   lookingUp,
   takeStart,
 } from "@/lib/view/live-check";
-import { startCheck } from "./check-form";
+import {
+  RECORD_COPY,
+  type RecordId,
+  countMarks,
+  firstToOpen,
+  recordViews,
+  verdict,
+} from "@/lib/view/records";
 import { announce } from "./announcer";
-import { Banner, Facts } from "./parts";
-import { ChecksLookingUp, ChecksSection, FixesSection } from "./results";
+import { Chevron } from "./icons";
+import { Banner } from "./parts";
+import { OpenRow, RecordRow } from "./rows";
 
 /**
  * `live`: checks are made. `demo`: a fixed state is drawn and nothing is sent. `off`: the
@@ -38,6 +47,8 @@ export interface LiveCheckProps {
   /** The state to draw in demo mode. */
   demoView?: LiveCheckView;
 }
+
+const RECORD_IDS: readonly RecordId[] = ["spf", "dkim", "dmarc"];
 
 function firstView(props: LiveCheckProps): LiveCheckView {
   if (props.mode === "demo" && props.demoView) {
@@ -63,11 +74,46 @@ async function check(domain: string): Promise<LiveCheckView> {
   }
 }
 
+/** Leave word that the visitor asked for this domain, then open the live page for it. */
+function startCheck(domain: string, go: (address: string) => void): void {
+  try {
+    leaveStart(window.sessionStorage, domain, Date.now());
+  } catch {
+    // Storage can be switched off; the page then waits for a second press.
+  }
+  go(`/?domain=${encodeURIComponent(domain)}`);
+}
+
 function SeeClients(): ReactElement {
   return (
-    <Link href="/" className="link">
+    <Link href="/clients" className="link">
       See the clients
     </Link>
+  );
+}
+
+function Running({ domain }: { domain: string }): ReactElement {
+  return (
+    <section className="mt-16" aria-labelledby="result-heading" aria-busy="true">
+      <p className="t-small text-ink-2">{lookingUp(domain)} This takes a few seconds.</p>
+      <h2 id="result-heading" className="t-verdict mt-1.5 mb-5">
+        Looking up three records.
+      </h2>
+      <div className="hairline-list">
+        {RECORD_IDS.map((id) => (
+          <OpenRow
+            key={id}
+            mark="running"
+            title={RECORD_COPY[id].title}
+            tag={RECORD_COPY[id].tag}
+            tip={RECORD_COPY[id].tip}
+            what={RECORD_COPY[id].what}
+            summary="Looking this up"
+            open={false}
+          />
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -78,50 +124,41 @@ function Result({
   result: LiveCheckResult;
   ageLine: string | null;
 }): ReactElement {
-  const rows = checkRows(result.checks, result.fixes);
-  const allMade = rows.every((row) => row.state !== "not-made");
+  const views = recordViews(result.checks, result.fixes);
+  const [open, setOpen] = useState<RecordId | null>(() => firstToOpen(views));
+  const { toFix, toConfirm } = countMarks(views.map((view) => view.mark));
   return (
-    <div className="flex flex-col gap-8 wide:gap-12">
-      <div className="flex flex-col gap-3">
-        <h2 className="t-title flex flex-wrap items-center gap-2">
-          <span className="t-mono">{result.domain}</span>
-          <span className="chip chip-live">Live DNS</span>
-        </h2>
-        <Facts
-          facts={[
-            { label: "Checked", value: formatTime(result.checked_at) },
-            { label: "Model output", value: "none for a typed domain" },
-          ]}
-        />
-        {ageLine ? <p className="t-small text-ink-2">{ageLine}</p> : null}
+    <section className="rise mt-16" aria-labelledby="result-heading">
+      <p className="t-small flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-2">
+        <span className="t-mono">{result.domain}</span>
+        <span className="chip chip-live">Live DNS</span>
+        <span>Checked at {formatTime(result.checked_at)}.</span>
+      </p>
+      <h2 id="result-heading" className="t-verdict mt-1.5 mb-5">
+        {verdict(toFix, toConfirm)}
+      </h2>
+      {ageLine ? <p className="t-small -mt-3 mb-5 text-ink-2">{ageLine}</p> : null}
+      <div className="hairline-list">
+        {views.map((view) => (
+          <RecordRow
+            key={view.id}
+            view={view}
+            seeded={false}
+            open={open === view.id}
+            onToggle={() => setOpen(open === view.id ? null : view.id)}
+          />
+        ))}
       </div>
-      <div className="grid gap-8 wide:grid-cols-12 wide:gap-x-8">
-        <FixesSection
-          fixes={result.fixes}
-          seeded={false}
-          empty={
-            allMade
-              ? "Nothing to fix. SPF, DKIM and DMARC all passed these checks."
-              : "Nothing to fix from the checks that could be made."
-          }
-        />
-        <section aria-labelledby="advisory-heading" className="wide:col-span-5 wide:mt-8">
-          <h2 id="advisory-heading" className="t-heading">
-            Advisory risks
-          </h2>
-          <div className="pencil mt-3">
-            <p className="measure text-ink-2">
-              None for a typed domain. Advisory risks need reputation and sending figures, and this
-              demo has those for its seeded clients only.{" "}
-              <Link href="/" className="link">
-                See a seeded client
-              </Link>
-            </p>
-          </div>
-        </section>
+      <div className="aside-box mt-8">
+        <p className="t-small min-w-0 flex-1 basis-72 text-ink-2">
+          Records are half the picture. Reputation and sending figures need account access, so they
+          are shown for the demo clients only, and so are AI suggestions.
+        </p>
+        <Link href={`/clients/${SAMPLE_CLIENT}`} className="link tap t-small font-medium">
+          See a full client
+        </Link>
       </div>
-      <ChecksSection rows={rows} tag="live" />
-    </div>
+    </section>
   );
 }
 
@@ -141,8 +178,8 @@ export function LiveCheck(props: LiveCheckProps): ReactElement {
     }
   }
 
-  // A press of "Check domain" on another page left a marker for this domain: take it, so it
-  // works once, and start the check.
+  // A press of "Check" in a demo state left a marker for this domain: take it, so it works
+  // once, and start the check.
   const { initialDomain } = props;
   useEffect(() => {
     if (mode !== "live") {
@@ -190,28 +227,32 @@ export function LiveCheck(props: LiveCheckProps): ReactElement {
       }
       return;
     }
-    window.history.replaceState(null, "", `/check?domain=${encodeURIComponent(domain)}`);
+    window.history.replaceState(null, "", `/?domain=${encodeURIComponent(domain)}`);
     void run(domain);
   }
 
   const running = view.kind === "running";
   const refused = view.kind === "refused";
   const closed = view.kind === "cap-reached" || view.kind === "switched-off";
-  const describedBy = [refused ? "check-refused" : null, "check-hint"].filter(Boolean).join(" ");
+  const idle = view.kind === "idle";
+  const describedBy = [
+    refused ? "check-refused" : null,
+    view.kind === "switched-off" ? "check-off" : null,
+    "check-hint",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div className="flex flex-col gap-6">
-      <form onSubmit={submit} noValidate>
-        <label htmlFor="domain" className="t-small font-medium">
-          Domain
-        </label>
-        <div className="mt-1 flex flex-col gap-2 wide:flex-row wide:items-center">
+    <div>
+      <form onSubmit={submit} noValidate className="mt-7">
+        <div className="domain-field" data-invalid={refused ? "true" : undefined}>
           <input
             id="domain"
             name="domain"
             type="text"
-            className="field wide:max-w-field"
-            placeholder="example.com"
+            placeholder="yourdomain.com"
+            aria-label="Domain to check"
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
@@ -224,62 +265,92 @@ export function LiveCheck(props: LiveCheckProps): ReactElement {
           />
           {running || closed ? (
             <button type="button" className="btn btn-primary" aria-disabled="true">
-              {running ? "Checking" : "Check domain"}
+              {running ? "Checking" : "Check"}
             </button>
           ) : (
             <button type="submit" className="btn btn-primary">
-              Check domain
+              Check
             </button>
           )}
         </div>
-        <p id="check-hint" className="t-small mt-2 text-ink-3">
-          Five checks per ten minutes. Results are kept for ten minutes.
-        </p>
-        {view.kind === "switched-off" ? (
-          <p className="t-small mt-2 text-ink-2">
-            Switched off while the live service cannot be reached.
-          </p>
-        ) : null}
       </form>
 
-      {running ? (
-        <>
-          <p className="measure">{lookingUp(view.domain)} This takes a few seconds.</p>
-          <ChecksLookingUp />
-        </>
-      ) : null}
-
       {view.kind === "refused" ? (
-        <Banner tone="error" role="alert" id="check-refused" title={REFUSAL_TITLE}>
-          <p>{view.message}</p>
-          <p>{NO_LOOKUP}</p>
-        </Banner>
+        <div className="mt-3">
+          <Banner tone="error" role="alert" id="check-refused" title={REFUSAL_TITLE}>
+            <p>
+              {view.message} {NO_LOOKUP}
+            </p>
+          </Banner>
+        </div>
       ) : null}
 
       {view.kind === "rate-limited" ? (
-        <Banner tone="notice" role="alert" title="Five checks in ten minutes is the limit">
-          <p>
-            Wait a few minutes and try again. The seeded clients are not limited. <SeeClients />
-          </p>
-        </Banner>
+        <div className="mt-3">
+          <Banner tone="notice" role="alert" title="That is five checks in ten minutes.">
+            <p>
+              To keep the demo fair for everyone, wait a few minutes and try again. The twelve demo
+              clients are open in the meantime. <SeeClients />
+            </p>
+          </Banner>
+        </div>
       ) : null}
 
       {view.kind === "cap-reached" ? (
-        <Banner tone="notice" role="alert" title="Today's 200 checks are used up">
-          <p>
-            This demo stops at 200 live checks a day. It opens again at 00:00 UTC. The seeded
-            clients still work. <SeeClients />
-          </p>
-        </Banner>
+        <div className="mt-3">
+          <Banner tone="notice" role="alert" title="Today's 200 checks are used up.">
+            <p>
+              This demo stops at 200 live checks a day. It opens again at 00:00 UTC. The twelve demo
+              clients still work. <SeeClients />
+            </p>
+          </Banner>
+        </div>
       ) : null}
 
       {view.kind === "failed" ? (
-        <Banner tone="error" role="alert" title="That check did not finish">
-          <p>Something went wrong on our side. Try again.</p>
-        </Banner>
+        <div className="mt-3">
+          <Banner tone="error" role="alert" title="That check did not finish.">
+            <p>Something went wrong on our side. Try again.</p>
+          </Banner>
+        </div>
       ) : null}
 
-      {view.kind === "result" ? <Result result={view.result} ageLine={view.ageLine} /> : null}
+      <div className="t-small mt-1 flex flex-wrap items-center gap-x-4 text-ink-2">
+        <span id="check-hint" className="tap">
+          Live DNS lookups, nothing else.
+        </span>
+        {idle ? (
+          <Link href={SAMPLE_ADDRESS} className="link tap">
+            See a sample result
+          </Link>
+        ) : null}
+      </div>
+      {view.kind === "switched-off" ? (
+        <p id="check-off" className="t-small text-ink-2">
+          Switched off while the live service cannot be reached.
+        </p>
+      ) : null}
+
+      {idle || view.kind === "switched-off" ? (
+        <div className="mt-12">
+          <Link href="/clients" className="row-link">
+            <span>
+              <span className="t-name block">Or see twelve demo clients, checked every day</span>
+              <span className="t-small mt-1 block text-ink-2">
+                The same checks, plus reputation and sending figures.
+              </span>
+            </span>
+            <span className="row-count" />
+            <Chevron />
+          </Link>
+        </div>
+      ) : null}
+
+      {running ? <Running domain={view.domain} /> : null}
+
+      {view.kind === "result" ? (
+        <Result key={view.result.checked_at} result={view.result} ageLine={view.ageLine} />
+      ) : null}
     </div>
   );
 }

@@ -18,7 +18,7 @@ export function SignOutButton(): ReactElement {
       const response = await fetch("/api/admin/sign-out", { method: "POST" });
       if (response.ok) {
         // The session changed: go to the client list and draw the chrome again as a visitor.
-        router.push("/");
+        router.push("/clients");
         router.refresh();
         announce("Signed out.");
         setBusy(false);

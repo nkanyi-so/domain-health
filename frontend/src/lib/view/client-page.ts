@@ -2,8 +2,8 @@
 // on "Mark handled" or "Reopen" does to the view before the server answers.
 
 import type { ClientPage, HandledMark, Risk } from "../api-types";
-import { type AdvisoryChip, advisoryChip } from "./clients";
-import { addDays, formatDayShort, utcDay } from "./format";
+import { addDays, formatDay, formatDayShort, formatTime, utcDay } from "./format";
+import { capitalWord, countMarks, markOfFix, verdict } from "./records";
 
 /** The states a snapshot can show (states 2 to 8 of the 17). */
 export type SnapshotState =
@@ -42,8 +42,29 @@ export function isHealthy(page: ClientPage): boolean {
   return snapshotState(page) === "healthy";
 }
 
-export function advisoryChipFor(page: ClientPage): AdvisoryChip {
-  return advisoryChip(page.snapshot.risks_status, page.snapshot.visible.length);
+/** "Checked 30 Nov 2026 at 06:00 UTC." */
+export function checkedAt(page: ClientPage): string {
+  const at = page.snapshot.finished_at;
+  return `Checked ${formatDay(at)} at ${formatTime(at)}.`;
+}
+
+/**
+ * The line under a client's name: what there is to do, then when it was checked. "One thing to
+ * fix and one to confirm. Checked 30 Nov 2026 at 06:00 UTC."
+ */
+export function pageSummary(page: ClientPage): string {
+  const { snapshot } = page;
+  const { toFix, toConfirm } = countMarks(snapshot.fixes.map((fix) => markOfFix(fix.type)));
+  const suggestions = snapshot.risks_status === "unavailable" ? 0 : snapshot.visible.length;
+  const first =
+    toFix + toConfirm > 0
+      ? verdict(toFix, toConfirm)
+      : suggestions > 0
+        ? `Nothing to fix. ${capitalWord(suggestions)} ${suggestions === 1 ? "suggestion" : "suggestions"} to look at.`
+        : snapshot.risks_status === "unavailable"
+          ? "Nothing to fix."
+          : "Everything checks out.";
+  return `${first} ${checkedAt(page)}`;
 }
 
 export interface HandledItem {
