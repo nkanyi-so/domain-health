@@ -5,22 +5,21 @@ import { Announcer } from "@/components/announcer";
 import { AdminBar, SiteHeader } from "@/components/chrome";
 import "./globals.css";
 
-// Both families come from files in the repository: the build needs no network.
-const instrumentSans = localFont({
-  src: "../fonts/InstrumentSans-Variable.woff2",
-  variable: "--font-instrument-sans",
+// Geist for text and Geist Mono for records, domains and values. Both come from files in the
+// repository (src/fonts, with their licence), so the build needs no network and a visitor's
+// browser asks no other site for a font.
+const geistSans = localFont({
+  src: "../fonts/Geist-Variable.woff2",
+  variable: "--font-geist-sans",
   display: "swap",
-  weight: "400 700",
-  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
+  weight: "100 900",
 });
 
-// The model's words only. Not preloaded: most pages open without a risk on them.
-const newsreader = localFont({
-  src: "../fonts/Newsreader-Variable.woff2",
-  variable: "--font-newsreader",
+const geistMono = localFont({
+  src: "../fonts/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
   display: "swap",
-  weight: "200 800",
-  preload: false,
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {
@@ -37,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">): ReactElement
   return (
     <html
       lang="en"
-      className={`${instrumentSans.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
