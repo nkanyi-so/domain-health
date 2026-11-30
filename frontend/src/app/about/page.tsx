@@ -11,7 +11,7 @@ function Block({ heading, children }: { heading: string; children: ReactNode }):
   return (
     <section className="measure">
       <h2 className="t-heading">{heading}</h2>
-      <p className="mt-2">{children}</p>
+      <p className="mt-2 text-ink-2">{children}</p>
     </section>
   );
 }

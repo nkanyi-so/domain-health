@@ -11,7 +11,7 @@ function Screen({ demo }: { demo: string | null }): ReactElement {
     <PageFrame strip={<ServiceStrip />} demo={demo}>
       <div className="flex max-w-field flex-col gap-4">
         <h1 className="t-title">Admin sign-in</h1>
-        <p>
+        <p className="text-ink-2">
           For the site admin. Signing in lets handled and reopen change the shared list. Visitors do
           not need to sign in.
         </p>

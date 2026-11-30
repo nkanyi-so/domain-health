@@ -66,11 +66,11 @@ async function ClientReport({ params }: Props): Promise<ReactElement> {
           <a
             href={`/clients/${view.page.id}/report.md`}
             download
-            className="btn btn-secondary w-full wide:w-auto"
+            className="btn btn-secondary w-full shrink-0 whitespace-nowrap wide:w-auto"
           >
             Download as Markdown
           </a>
-          <span className="t-small text-ink-3">
+          <span className="t-small text-ink-2">
             To keep it as a PDF, print this page: the header, footer and buttons are left out.
           </span>
         </p>
