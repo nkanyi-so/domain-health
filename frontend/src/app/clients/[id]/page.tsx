@@ -4,8 +4,9 @@ import { ClientScreen } from "@/components/client-screen";
 import { demoClientPage } from "@/data/demo-states";
 import { FALLBACK } from "@/lib/fallback";
 import { loadClientPage } from "@/lib/server/data";
-import { demoName } from "@/lib/view/demo";
+import { demoName, firstValue } from "@/lib/view/demo";
 import { clientPageView } from "@/lib/view/screens";
+import { tabOf } from "@/lib/view/tabs";
 
 type Props = PageProps<"/clients/[id]">;
 
@@ -29,12 +30,16 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 }
 
 async function Client({ params, searchParams }: Props): Promise<ReactElement> {
-  const demo = demoName("client", (await searchParams).demo);
+  const query = await searchParams;
+  const tab = tabOf(firstValue(query.tab));
+  const demo = demoName("client", query.demo);
   if (demo) {
-    return <ClientScreen view={demoClientPage(demo)} demo={demo} />;
+    return <ClientScreen view={demoClientPage(demo)} demo={demo} tab={tab} />;
   }
   const { id } = await params;
-  return <ClientScreen view={clientPageView(await loadClientPage(id), FALLBACK)} demo={null} />;
+  return (
+    <ClientScreen view={clientPageView(await loadClientPage(id), FALLBACK)} demo={null} tab={tab} />
+  );
 }
 
 export default function Page({ params, searchParams }: Props): ReactElement {
