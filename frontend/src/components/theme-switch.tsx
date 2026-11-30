@@ -1,10 +1,13 @@
 "use client";
 
-// One button that names what it will do. The words are chosen by CSS from the theme in force
-// (`.when-light`, `.when-dark` in globals.css), so the server and the browser draw the same
-// thing and a saved choice never flashes.
+// One square button in the header. The choice is remembered between visits (the layout's script
+// reads it before the first paint); with nothing saved the page follows the visitor's system.
+// The picture is chosen by CSS from the theme in force (`.when-light`, `.when-dark` in
+// globals.css), so the server and the browser draw the same thing and a saved choice never
+// flashes.
 
 import type { ReactElement } from "react";
+import { Moon, Sun } from "./icons";
 
 type Theme = "light" | "dark";
 
@@ -28,9 +31,18 @@ function switchTheme(): void {
 
 export function ThemeSwitch(): ReactElement {
   return (
-    <button type="button" className="btn btn-secondary btn-theme" onClick={switchTheme}>
-      <span className="when-light">Dark theme</span>
-      <span className="when-dark">Light theme</span>
+    <button
+      type="button"
+      className="theme-switch"
+      aria-label="Switch between light and dark"
+      onClick={switchTheme}
+    >
+      <span className="when-light">
+        <Moon />
+      </span>
+      <span className="when-dark">
+        <Sun />
+      </span>
     </button>
   );
 }
