@@ -217,9 +217,20 @@ describe("the sentence over a result", () => {
     expect(countMarks(["ok", "confirm", "fix", "fix"])).toEqual({ toFix: 2, toConfirm: 1 });
   });
 
-  it("opens the first record that needs something, or the first", () => {
+  it("opens the first record that needs action, and none when all are fine", () => {
+    // Northwind: senders fine, signature to confirm, policy to fix. The first of the two opens.
+    expect(viewsOf("northwind-cycles").map((view) => view.mark)).toEqual(["ok", "confirm", "fix"]);
     expect(firstToOpen(viewsOf("northwind-cycles"))).toBe("dkim");
-    expect(firstToOpen(viewsOf("harbourlight-books"))).toBe("spf");
+    // A row to fix opens as readily as one to confirm.
+    expect(firstToOpen(viewsOf("driftwood-coffee"))).toBe("spf");
+    // Harbourlight: all three fine, so every row starts closed.
+    expect(viewsOf("harbourlight-books").map((view) => view.mark)).toEqual(["ok", "ok", "ok"]);
+    expect(firstToOpen(viewsOf("harbourlight-books"))).toBeNull();
+    expect(firstToOpen([])).toBeNull();
+  });
+
+  it("opens the sample result at its one row to confirm", () => {
+    expect(firstToOpen(recordViews(DEMO_RESULT.checks, DEMO_RESULT.fixes))).toBe("dkim");
   });
 
   it("reads the sample result: one thing to confirm", () => {
