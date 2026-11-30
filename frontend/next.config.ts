@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // "Check a domain" is the first screen now. Old links to /check still work: the query (the
+  // typed domain) is carried over.
+  async redirects() {
+    return [{ source: "/check", destination: "/", permanent: true }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

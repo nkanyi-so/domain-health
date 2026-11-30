@@ -9,8 +9,8 @@ export default function NotFound(): ReactElement {
   return (
     <PageFrame>
       <h1 className="t-title">Nothing here</h1>
-      <p className="mt-2">
-        <Link href="/" className="link tap">
+      <p className="mt-4">
+        <Link href="/clients" className="link tap">
           Back to clients
         </Link>
       </p>
