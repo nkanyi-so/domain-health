@@ -21,6 +21,7 @@ export interface OpenRowProps {
   seeded?: boolean;
   what?: string;
   summary?: string;
+  /** The closed row's short version of its list. Left out while the row is open. */
   chips?: ReactNode;
   open: boolean;
   /** Left out for a row that cannot open yet (a lookup still running). */
@@ -60,17 +61,21 @@ export function OpenRow(props: OpenRowProps): ReactElement {
             ) : (
               name
             )}
-            {seeded ? (
+            {seeded || tip ? (
               <>
-                {" "}
-                <SeededTag />
+                {seeded ? " " : null}
+                {/* The tag and the "i" keep to one line, so the "i" is never left by itself. */}
+                <span className="whitespace-nowrap">
+                  {seeded ? <SeededTag /> : null}
+                  {tip ? <Tip about={tag ?? title}>{tip}</Tip> : null}
+                </span>
               </>
             ) : null}
-            {tip ? <Tip about={tag ?? title}>{tip}</Tip> : null}
           </h3>
           {what ? <p className="t-small mt-1 text-ink-2">{what}</p> : null}
           {summary ? <p className="t-small mt-1.5 text-ink">{summary}</p> : null}
-          {chips}
+          {/* Chips are the closed row's summary: an open row shows the full list instead. */}
+          {open ? null : chips}
         </div>
         {onToggle ? <Chevron open={open} /> : <span />}
       </div>

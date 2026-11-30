@@ -445,9 +445,12 @@ export function actionOrder<T extends { type: FixType }>(fixes: readonly T[]): T
   ];
 }
 
-/** The row to open first: the first that needs something, or the first of all. */
+/**
+ * The row that starts open: the first that needs fixing or confirming. A row that is fine starts
+ * closed, so when nothing needs action every row does.
+ */
 export function firstToOpen(views: readonly RecordView[]): RecordId | null {
-  return (views.find((view) => view.mark !== "ok") ?? views[0])?.id ?? null;
+  return views.find((view) => view.mark !== "ok")?.id ?? null;
 }
 
 /** A fix as a row of its own, under "Needs action": what to do, in a few words. */

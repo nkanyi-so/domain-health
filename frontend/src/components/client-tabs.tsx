@@ -39,6 +39,7 @@ import {
   type RecordId,
   type RecordView,
   actionOrder,
+  firstToOpen,
   instructionOf,
   markOfFix,
   recordOfFix,
@@ -112,7 +113,7 @@ function Figures({ rows, seeded }: { rows: readonly FigureRow[]; seeded: boolean
   return (
     <dl className="hairline-list">
       {rows.map((row) => (
-        <div key={row.key} className="flex items-start justify-between gap-x-6 py-4">
+        <div key={row.key} className="flex items-start justify-between gap-x-6 py-4.5">
           <div className="min-w-0">
             <dt className="t-name flex flex-wrap items-center gap-2">
               {row.label}
@@ -145,7 +146,7 @@ function Figures({ rows, seeded }: { rows: readonly FigureRow[]; seeded: boolean
               </dd>
             ) : null}
           </div>
-          <dd className="t-figure text-right whitespace-nowrap">{row.value}</dd>
+          <dd className="t-reading text-right whitespace-nowrap">{row.value}</dd>
         </div>
       ))}
     </dl>
@@ -168,9 +169,7 @@ export function ClientTabs(props: ClientTabsProps): ReactElement {
   const actions = actionOrder(snapshot.fixes);
   // Which row is open. One at a time in each list.
   const [openFix, setOpenFix] = useState<string | null>(actions[0]?.type ?? null);
-  const [openRecord, setOpenRecord] = useState<RecordId | null>(
-    (views.find((view) => view.mark !== "ok") ?? views[0]).id,
-  );
+  const [openRecord, setOpenRecord] = useState<RecordId | null>(() => firstToOpen(views));
   const [openRisk, setOpenRisk] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
