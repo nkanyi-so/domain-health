@@ -4,8 +4,17 @@
 
 import type { ClientList, ClientPage } from "../api-types";
 import type { FallbackData } from "../fallback";
+import {
+  type ClientDetails,
+  type ClientGroup,
+  checkedLine,
+  clientGroups,
+  detailsOfPages,
+  listHeadline,
+} from "./client-groups";
 import { type SnapshotState, snapshotState } from "./client-page";
 import { type ClientRow, clientRows } from "./clients";
+import { formatDay } from "./format";
 
 export type ListLoad = { kind: "ok"; list: ClientList } | { kind: "unreachable" };
 
@@ -14,19 +23,51 @@ export type ClientListView =
   | {
       kind: "list";
       rows: ClientRow[];
+      /** The rows as the page groups them: needs a fix, suggestions only, all clear. */
+      groups: ClientGroup[];
+      /** "Nine of twelve clients need a fix." */
+      headline: string;
+      /** "Checked 30 Nov 2026 at 06:00 UTC." */
+      checked: string;
       /** The day the bundled snapshots were saved for, when they are what is shown. */
       fallbackDay: string | null;
     };
 
-export function clientListView(load: ListLoad, fallback: FallbackData): ClientListView {
+function listView(
+  rows: ClientRow[],
+  day: string,
+  details: ClientDetails,
+  fallbackDay: string | null,
+): ClientListView {
+  return {
+    kind: "list",
+    rows,
+    groups: clientGroups(rows, details),
+    headline: listHeadline(rows),
+    checked: checkedLine(day, details),
+    fallbackDay,
+  };
+}
+
+/**
+ * `pages` are the clients' own snapshots, where the page could load them: each client's line is
+ * written from its own. Without one a row falls back to its counts. The bundled list comes with
+ * its bundled snapshots.
+ */
+export function clientListView(
+  load: ListLoad,
+  fallback: FallbackData,
+  pages: Readonly<Record<string, ClientPage>> = {},
+): ClientListView {
   if (load.kind === "unreachable") {
-    return {
-      kind: "list",
-      rows: clientRows(fallback.clients, false),
-      fallbackDay: fallback.generated_for_day,
-    };
+    return listView(
+      clientRows(fallback.clients, false),
+      fallback.clients.day,
+      detailsOfPages(fallback.snapshots),
+      fallback.generated_for_day,
+    );
   }
-  return { kind: "list", rows: clientRows(load.list, true), fallbackDay: null };
+  return listView(clientRows(load.list, true), load.list.day, detailsOfPages(pages), null);
 }
 
 export type PageLoad =
@@ -147,7 +188,9 @@ export function clientPageView(loads: ClientPageLoads, fallback: FallbackData): 
   }
 }
 
-/** The fallback notice's words (state 15). */
-export function fallbackNotice(day: string, formatDay: (day: string) => string): string {
-  return `The live service cannot be reached. These are the snapshots saved with this page on ${formatDay(day)}. Marking handled and the live check are switched off until it is back.`;
+export const FALLBACK_TITLE = "You are looking at a saved copy.";
+
+/** The saved-copy notice's words (state 15). */
+export function fallbackNotice(day: string): string {
+  return `The live service is not answering, so these are the results saved with this site on ${formatDay(day)}. They may be out of date. Marking handled and the live check are switched off until it is back.`;
 }

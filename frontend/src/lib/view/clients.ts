@@ -1,20 +1,19 @@
-// The client list: what each row says and the order of the rows.
+// The client list: what each row holds and the order of the rows.
 
 import type { ClientList, ClientSummary } from "../api-types";
 import { formatDay, plural } from "./format";
-
-export type AdvisoryChip =
-  | { kind: "count"; text: string }
-  | { kind: "none"; text: "No advisory" }
-  | { kind: "unavailable"; text: "Risks unavailable" };
 
 export interface ClientRow {
   id: string;
   name: string;
   domain: string;
-  /** Null when the day has no snapshot: the row then shows no chips. */
+  /** Null when the day has no snapshot. */
   fixes: { count: number; text: string } | null;
-  advisory: AdvisoryChip | null;
+  /** The model's suggestions in view. Null when the day has no snapshot. */
+  risks: number | null;
+  /** How many suggestions this visitor has marked handled. */
+  risksHandled: number;
+  risksStatus: "ranked" | "unavailable" | null;
   snapshot: string;
 }
 
@@ -22,18 +21,9 @@ export function fixesText(count: number): string {
   return count === 0 ? "Nothing to fix" : plural(count, "fix", "fixes");
 }
 
-export function advisoryChip(status: "ranked" | "unavailable", visible: number): AdvisoryChip {
-  if (status === "unavailable") {
-    return { kind: "unavailable", text: "Risks unavailable" };
-  }
-  return visible === 0
-    ? { kind: "none", text: "No advisory" }
-    : { kind: "count", text: `${visible} advisory` };
-}
-
 /**
- * Most fixes first, then by name. The advisory count never sorts anything: a client with five
- * risks and no fix comes after a client with one fix.
+ * Most fixes first, then by name. The suggestion count never sorts anything: a client with five
+ * suggestions and no fix comes after a client with one fix.
  */
 export function sortClients(clients: readonly ClientSummary[]): ClientSummary[] {
   return [...clients].sort(
@@ -50,7 +40,9 @@ export function clientRows(list: ClientList, isToday: boolean): ClientRow[] {
       name: client.name,
       domain: client.domain,
       fixes: day ? { count: day.fixes, text: fixesText(day.fixes) } : null,
-      advisory: day ? advisoryChip(day.risks_status, day.risks_visible) : null,
+      risks: day ? (day.risks_status === "unavailable" ? 0 : day.risks_visible) : null,
+      risksHandled: day ? day.risks_handled : 0,
+      risksStatus: day ? day.risks_status : null,
       snapshot: !day ? "No snapshot today" : isToday ? "Today" : formatDay(day.day),
     };
   });
