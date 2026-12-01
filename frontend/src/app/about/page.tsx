@@ -35,7 +35,8 @@ export default function Page(): ReactElement {
           For each seeded client, a model picked risks from a fixed list. What you see was recorded
           from real model runs and is replayed. Nothing is generated on your visit, and a typed
           domain gets no model output at all. The risks are advisory: on this project&apos;s evals,
-          rules did better.{" "}
+          a table of rules did better at picking risks. That table is used only in the eval. The fix
+          list here comes from separate rules.{" "}
           <Link href="/evals" className="link">
             See the eval result
           </Link>
@@ -45,8 +46,8 @@ export default function Page(): ReactElement {
           day after your first one. Other visitors do not see them.
         </Block>
         <Block heading="What this rebuilds">
-          A deliverability monitor built for a client&apos;s internal platform, rebuilt in public on
-          invented data.
+          Inspired by work I did for a client. This is an independent rebuild on made-up data: it
+          contains no client code and no client data.
         </Block>
       </div>
     </PageFrame>
