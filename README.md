@@ -2,19 +2,19 @@
 
 A daily health check for the email-sending domains of many clients.
 
-I built the eval before the prompt. It showed that a plain table of rules beats the model at choosing which risks to raise, so the product ships the rules for the action list and shows the model's picks beside it, marked advisory. Knowing when not to use a model was the result.
+I built the eval before the prompt. It showed that a plain table of rules beats the model at choosing which risks to raise. That table exists only in the eval and never ships. The product ships a separate rule-based fix list and shows the model's risk picks beside it, marked advisory. Knowing when not to use a model was the result.
 
-**Live demo:** <https://domain-health-rose.vercel.app>, a rebuild on synthetic data.
+**Live demo:** <https://domain-health-rose.vercel.app>. Inspired by work I did for a client. This is an independent rebuild on made-up data: it contains no client code and no client data.
 
 ![A client page](docs/screens/05-both-light-1440.png)
 
 ## The point
 
-Working out why a client's email lands in spam is specialist work. It means checking authentication records, reputation reports, blocklists and sending statistics that live in five or six different places. One specialist did it by hand, so it happened when she had time, or after a client had already been hurt, and it could not cover every client.
+Working out why a client's email lands in spam is specialist work. It means checking authentication records, reputation reports, blocklists and sending statistics that live in five or six different places. At that client one specialist did it by hand, so it happened when she had time, or after a client had already been hurt, and it could not cover every client.
 
 The check gives each client two lists a day. A **fix** is a fault with one correct action, such as a missing SPF record, and rules read it straight off the data. A **risk** is a judgment call about something that works today, such as a DMARC policy left at `none` on a busy domain, which a specialist may or may not raise. Risks looked like work for a model.
 
-The eval tested that on 48 cases, labelled with the risks a specialist would flag and the ones that would be wrong to raise. The same code scored the model and a plain table of rules: the labelling rubric's thresholds written as code. In 30 cases the label is exactly what those thresholds give, so the table is right by construction. The other 18 are judgment calls that depart from them, where a model could earn its place. There, in each run, the model found one more expected risk than the table and raised three the label calls wrong, where the table raised none. A wrong risk tells a client to worry about something that is fine, so the bar for those is zero, and only the table met it.
+The eval tested that on 48 cases, labelled with the risks to flag and the ones that would be wrong to raise. The labels were drafted by AI against a written rubric and reviewed by me, not by a deliverability specialist. The same code scored the model and a plain table of rules: the labelling rubric's thresholds written as code. In 30 cases the label is exactly what those thresholds give, so the table is right by construction. The other 18 are judgment calls that depart from them, where a model could earn its place. There, in each run, the model found one more expected risk than the table and raised three the label calls wrong, where the table raised none. A wrong risk tells a client to worry about something that is fine, so the bar for those is zero, and only the table met it.
 
 ## How it works
 

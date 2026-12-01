@@ -321,8 +321,9 @@ def limit() -> str:
 
 FINDING = (
     "I built the eval before the prompt. It showed that a plain table of rules beats the model at "
-    "choosing which risks to raise, so the product ships the rules for the action list and shows "
-    "the model's picks beside it, marked advisory. Knowing when not to use a model was the result."
+    "choosing which risks to raise. That table exists only in the eval and never ships. The "
+    "product ships a separate rule-based fix list and shows the model's risk picks beside it, "
+    "marked advisory. Knowing when not to use a model was the result."
 )
 FRONTEND_CLAIM = REPO / "frontend" / "src" / "content" / "claim.ts"
 FRONTEND_LIMIT = REPO / "frontend" / "src" / "content" / "limit.ts"
