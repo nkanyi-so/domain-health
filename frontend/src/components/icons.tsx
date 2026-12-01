@@ -151,19 +151,30 @@ export function InfoMark(): ReactElement {
   );
 }
 
-/** The wordmark's disc with a tick. */
+/**
+ * The wordmark's tile: a "d" with a green dot, on off-white. The same drawing as app/icon.svg,
+ * at 18. It keeps its own colours in both themes. On the light page the tile is the page's own
+ * colour, so a one-pixel line marks its edge there (`--logo-edge`, which dark leaves clear).
+ */
 export function LogoMark(): ReactElement {
   return (
-    <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 18 18">
-      <circle cx="9" cy="9" r="9" fill="var(--ink)" />
-      <path
-        d="M5.2 9.4l2.5 2.5 5.1-5.3"
-        fill="none"
-        stroke="var(--page)"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      className="flex-none"
+    >
+      <g transform="scale(0.28125)">
+        <rect width="64" height="64" rx="16" fill="#F6F6F4" />
+        <g transform="translate(5.6 5.6) scale(1.1)">
+          <circle cx="19" cy="27" r="8.5" stroke="#1E1F21" strokeWidth="5.5" fill="none" />
+          <path d="M30.2 9v27" stroke="#1E1F21" strokeWidth="5.5" strokeLinecap="round" />
+          <circle cx="40" cy="33" r="4.8" fill="#1B7B53" />
+        </g>
+      </g>
+      <rect x="0.5" y="0.5" width="17" height="17" rx="4" fill="none" stroke="var(--logo-edge)" />
     </svg>
   );
 }
