@@ -16,6 +16,7 @@
   --on-ink: #f6f6f4;
   --line: #e4e4e0;
   --line-strong: #d6d6d1;
+  --logo-edge: var(--line);
   --pencil-line: #7b7f87;
   --accent: #1e1f21;
   --accent-hover: #1e1f21;
@@ -49,6 +50,7 @@
     --on-ink: #161719;
     --line: #2a2c30;
     --line-strong: #3a3c42;
+    --logo-edge: transparent;
     --pencil-line: #80848c;
     --accent: #ebebed;
     --accent-hover: #ebebed;
@@ -82,6 +84,7 @@
   --on-ink: #161719;
   --line: #2a2c30;
   --line-strong: #3a3c42;
+  --logo-edge: transparent;
   --pencil-line: #80848c;
   --accent: #ebebed;
   --accent-hover: #ebebed;
