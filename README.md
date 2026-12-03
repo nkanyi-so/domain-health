@@ -1,5 +1,7 @@
 # domain-health
 
+[![CI](https://github.com/nkanyi-so/domain-health/actions/workflows/ci.yml/badge.svg)](https://github.com/nkanyi-so/domain-health/actions/workflows/ci.yml)
+
 A daily health check for the email-sending domains of many clients.
 
 I built the eval before the prompt. It showed that a plain table of rules beats the model at choosing which risks to raise. That table exists only in the eval and never ships. The product ships a separate rule-based fix list and shows the model's risk picks beside it, marked advisory. Knowing when not to use a model was the result.
@@ -10,7 +12,7 @@ I built the eval before the prompt. It showed that a plain table of rules beats 
 
 ## The point
 
-Working out why a client's email lands in spam is specialist work. It means checking authentication records, reputation reports, blocklists and sending statistics that live in five or six different places. At that client one specialist did it by hand, so it happened when she had time, or after a client had already been hurt, and it could not cover every client.
+Working out why a client's email lands in spam is specialist work. It means checking authentication records, reputation reports, blocklists and sending statistics that live in five or six different places. Done by hand, by one specialist, it happens when there is time, or after a client has already been hurt, and it cannot cover every client.
 
 The check gives each client two lists a day. A **fix** is a fault with one correct action, such as a missing SPF record, and rules read it straight off the data. A **risk** is a judgment call about something that works today, such as a DMARC policy left at `none` on a busy domain, which a specialist may or may not raise. Risks looked like work for a model.
 
@@ -91,7 +93,7 @@ The scheduler, queue, auth and sandbox are deliberately production-shaped for a 
 
 ## How it was built
 
-Built with AI assistance (Claude Code) under checks I set: a plan reviewed before any code, tests first on the core logic, `make check` and CI with a secret scan on every pull request, and an independent review of each phase's diff. The full build record is kept at the [`build-log` tag](https://github.com/nkanyi-so/domain-health/tree/build-log).
+Built with AI assistance (Claude Code) under checks I set: a plan reviewed before any code, tests first on the core logic, `make check` and CI with a secret scan on every pull request, and a review of each phase's diff by a separate AI reviewer that had not written it. The full build record is kept at the [`build-log` tag](https://github.com/nkanyi-so/domain-health/tree/build-log).
 
 ## Next
 
