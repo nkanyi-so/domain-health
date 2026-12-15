@@ -97,6 +97,8 @@ def test_only_the_live_check_builds_the_live_resolver() -> None:
         "src/domain_health/check_domain.py",
         # The deployed service's live-check route, which reaches it only after its limits.
         "src/domain_health/serve.py",
+        # The AWS Lambda's handler, which builds it only for a name that passed validation.
+        "src/domain_health/aws_lambda.py",
         "tests/test_resolver.py",
     }
     importers = set()

@@ -38,6 +38,7 @@ SECTIONS = (
     "## Results",
     "## Run it",
     "## Production notes",
+    "## Deployed on AWS",
     "## How it was built",
     "## Next",
 )
@@ -357,7 +358,7 @@ def test_the_readme_opens_with_the_finding_before_the_first_section() -> None:
 # The sections.
 
 
-def test_the_seven_sections_are_there_in_order() -> None:
+def test_the_eight_sections_are_there_in_order() -> None:
     headings = [line for line in readme().splitlines() if line.startswith("## ")]
 
     assert headings == list(SECTIONS)

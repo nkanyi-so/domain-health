@@ -26,12 +26,13 @@ endif
 
 .PHONY: help setup dev check check-backend check-frontend format eval toolchain \
 	eval-live record record-report seed infra deploy-backend fallback api-types eval-summary \
-	screens browser-test check-domain readme
+	screens browser-test check-domain readme check-aws aws-synth aws-deploy aws-destroy
 
 help:
 	@echo "make setup | dev | check | format FILE=<path> | eval [STRICT=1] [EXPECTED=1] | check-domain DOMAIN=<name>"
 	@echo "generated files: fallback | api-types | eval-summary | readme"
 	@echo "screenshots and their checks: screens"
+	@echo "AWS (the Lambda in infra/): check-aws | aws-synth | aws-deploy | aws-destroy"
 	@echo "paid: eval-live [MODEL=<name>] [PROBE=1]"
 
 setup:
@@ -170,3 +171,32 @@ screens:
 # still hidden after a reload. CI's `browser` job runs it. Not part of `make check`.
 browser-test:
 	@bash scripts/screens.sh $(EMULATOR_PROJECT) browser-test.mjs
+
+# The AWS CDK's command line at a fixed version, run with npx: nothing is installed into the
+# repository. It needs Node 22 or later.
+CDK := npx --yes aws-cdk@2.1150.0
+
+# Free, and needs no AWS account or key. The CloudFormation template for the Lambda behind
+# GET /check, written to infra/cdk.out with the Lambda's bundle beside it. Nothing is deployed.
+aws-synth:
+	cd infra && uv sync --frozen && $(CDK) synth --quiet
+
+# Free, no account, no key. The CDK app's own format, lint, types and tests, then the synth. CI's
+# `cdk-synth` job runs it on every pull request. Not part of `make check`.
+check-aws:
+	cd infra && uv sync --frozen
+	cd infra && uv run --frozen ruff format --check .
+	cd infra && uv run --frozen ruff check .
+	cd infra && uv run --frozen mypy
+	cd infra && uv run --frozen pytest
+	cd infra && $(CDK) synth --quiet
+
+# Creates or updates the stack in eu-north-1, in the account of the AWS credentials in use (the
+# default profile unless AWS_PROFILE says otherwise). Never run by CI. Shows any change to
+# permissions and asks before making it. Prints the URL as the output CheckUrl.
+aws-deploy:
+	cd infra && uv sync --frozen && $(CDK) deploy
+
+# Deletes everything `make aws-deploy` made: the API, the Lambda, its role and its logs.
+aws-destroy:
+	cd infra && uv sync --frozen && $(CDK) destroy

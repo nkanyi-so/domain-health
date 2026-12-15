@@ -1,0 +1,41 @@
+[project]
+name = "domain-health-infra"
+version = "0.1.0"
+description = "The AWS side: one Lambda behind an API Gateway REST API, as a CDK app."
+requires-python = ">=3.14"
+dependencies = [
+    "aws-cdk-lib>=2.279.0",
+    "constructs>=10.8.1",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.5",
+]
+
+[tool.uv]
+# An app that is run, not a package that is installed.
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+# What `cdk synth` writes, with the Lambda's bundled libraries in it.
+extend-exclude = ["cdk.out"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "S", "PT", "TID"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+python_version = "3.14"
+files = ["app.py", "check_api", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -q"

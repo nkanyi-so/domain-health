@@ -91,6 +91,20 @@ make browser-test   # one visitor journey in Chromium, on the emulator
 
 The scheduler, queue, auth and sandbox are deliberately production-shaped for a seeded demo.
 
+## Deployed on AWS
+
+One route of this project also runs on AWS, as a second deployment of the same check code:
+
+1. **API Gateway (REST API)** takes `GET /check?domain=<name>`, refuses a request with no `domain`, and throttles the rest to 5 requests a second with a burst of 10.
+2. **One Lambda** (Python 3.14, arm64, 10-second limit) validates the name, runs the SPF, DKIM and DMARC checks over public DNS and applies the rules: the code `make check-domain` runs, with no model, no key and no stored data.
+3. **CloudWatch Logs** keeps the Lambda's logs for 7 days. All of it is one CloudFormation stack, written with the AWS CDK in Python in [`infra/`](infra/).
+
+```
+curl "https://pinqwrvm02.execute-api.eu-north-1.amazonaws.com/prod/check?domain=github.com"
+```
+
+To deploy it into your own AWS account: sign in with the AWS CLI (`aws login`), set `REGION` in `infra/check_api/stack.py`, bootstrap the CDK once (`cd infra && npx aws-cdk@2.1150.0 bootstrap aws://<account>/<region>`), then `make aws-deploy`, which prints the URL. `make aws-destroy` (`cdk destroy`) deletes the API, the Lambda, its role and its logs. `make check-aws` builds the template with no account at all, and CI runs it on every pull request; nothing in CI can deploy and no AWS key is in the repository. It needs uv and Node 22 or later.
+
 ## How it was built
 
 Built with AI assistance (Claude Code) under checks I set: a plan reviewed before any code, tests first on the core logic, `make check` and CI with a secret scan on every pull request, and a review of each phase's diff by a separate AI reviewer that had not written it.
