@@ -26,6 +26,9 @@ firebase-debug.log
 firestore-debug.log
 ui-debug.log
 
+# What `cdk synth` writes: the template and the Lambda's bundle.
+cdk.out/
+
 # Machine
 .DS_Store
 

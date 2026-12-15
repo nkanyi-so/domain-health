@@ -22,6 +22,19 @@ One line of reason per direct runtime dependency. Nothing is added without a lin
 |---|---|
 | `openai` | The live model, for `make eval-live` and `make record` only. |
 
+## Backend, `lambda` group (the AWS Lambda's bundle, and nothing else in it)
+
+| Package | Reason |
+|---|---|
+| `pydantic`, `dnspython` | The two of the base set that the three checks and the rules need. The bundle is exported from the backend's lockfile, so the Lambda runs the versions the tests ran. A test fails if the handler loads anything else. |
+
+## AWS infrastructure (`infra/`, never in any deployed code)
+
+| Package | Reason |
+|---|---|
+| `aws-cdk-lib`, `constructs` | The Lambda, the API Gateway REST API and the log group, written as a Python CDK app that becomes one CloudFormation stack. |
+| `aws-cdk` (the command line, pinned in the Makefile, run with `npx`) | `cdk synth`, `deploy` and `destroy`. Not installed into the repository. |
+
 ## Frontend
 
 | Package | Reason |

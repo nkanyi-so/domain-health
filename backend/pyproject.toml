@@ -29,6 +29,12 @@ dev = [
 live = [
     "openai>=3.55.1",
 ]
+# What the AWS Lambda's bundle installs, and nothing else: `infra/` exports this group from the
+# lockfile, so the Lambda runs the versions the tests ran. Both are also in the base set.
+lambda = [
+    "dnspython>=2.9.2",
+    "pydantic>=2.14.4",
+]
 
 [tool.uv]
 # Installed for development and CI, so the live model's module is linted, typed and tested
